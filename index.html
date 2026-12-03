@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fête du 23 janvier — Checklist des présences</title>
+    
+    <!-- Police Inter depuis Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        beige: {
+                            50: '#FCFBF8',
+                            100: '#F9F6F0',
+                            200: '#EFE9DD',
+                            300: '#E2D8C5',
+                        },
+                        bordeaux: {
+                            DEFAULT: '#722F37',
+                            hover: '#5B242B',
+                            light: '#F4E8E9',
+                        },
+                        sauge: {
+                            DEFAULT: '#6D6E59',
+                            hover: '#585947',
+                            light: '#F0F1EC',
+                        },
+                        absent: {
+                            DEFAULT: '#B85450',
+                            hover: '#9A423F',
+                            light: '#F9ECEB',
+                        },
+                        indecis: {
+                            DEFAULT: '#A38F73',
+                            hover: '#87755C',
+                            light: '#F5F1EB',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-beige-100 text-stone-800 font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- Écran de verrouillage par mot de passe -->
+    <div id="auth-screen" class="min-h-screen flex items-center justify-center p-4 bg-beige-100">
+        <div class="w-full max-w-sm bg-white border border-beige-300 rounded-2xl shadow-lg p-6 sm:p-8 space-y-6">
+            <div class="text-center space-y-2">
+                <div class="w-12 h-12 mx-auto rounded-2xl bg-bordeaux-light text-bordeaux flex items-center justify-center">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                    </svg>
+                </div>
+                <h1 class="text-xl font-bold text-bordeaux">Fête du 23 janvier</h1>
+                <p class="text-sm text-stone-500">Veuillez saisir le mot de passe pour accéder à la liste.</p>
+            </div>
+
+            <form id="auth-form" class="space-y-4">
+                <div>
+                    <label for="auth-password" class="sr-only">Mot de passe</label>
+                    <div class="relative">
+                        <input id="auth-password" type="password" required autocomplete="current-password" placeholder="Mot de passe"
+                            class="w-full pl-4 pr-11 py-3 text-sm bg-beige-50 border border-beige-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-bordeaux/30 focus:border-bordeaux transition-shadow">
+                        <button id="btn-toggle-password" type="button" aria-label="Afficher ou masquer le mot de passe"
+                            class="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-stone-400 hover:text-stone-600 rounded-lg cursor-pointer">
+                            <svg id="icon-eye-open" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                            </svg>
+                            <svg id="icon-eye-closed" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <p id="auth-error" class="hidden text-xs text-absent font-medium text-center">
+                    Mot de passe incorrect. Veuillez réessayer.
+                </p>
+
+                <button type="submit"
+                    class="w-full py-3 px-4 text-sm font-semibold text-white bg-bordeaux hover:bg-bordeaux-hover rounded-xl transition-colors shadow-sm cursor-pointer">
+                    Accéder à la liste
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Contenu protégé de l'application -->
+    <div id="app-content" class="hidden flex-col min-h-screen flex-1">
+
+    <!-- En-tête fixe (Sticky) -->
+    <header class="sticky top-0 z-30 bg-beige-100/95 backdrop-blur-md border-b border-beige-300 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 sm:py-4 space-y-3 sm:space-y-4">
+            
+            <!-- Ligne 1 : Titre + Actions (Ajouter & Export CSV) -->
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-bold text-bordeaux tracking-tight">
+                        Fête du 23 janvier <span class="font-normal text-stone-500 hidden sm:inline">—</span> <span class="block sm:inline text-base sm:text-xl font-medium text-stone-700">Checklist des présences</span>
+                    </h1>
+                </div>
+                
+                <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+                    <button id="btn-lock-app" type="button" title="Verrouiller l'accès à la liste"
+                        class="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium text-stone-500 bg-white border border-beige-300 rounded-xl hover:bg-beige-50 hover:text-bordeaux transition-colors shadow-sm cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                        </svg>
+                        <span class="hidden sm:inline">Verrouiller</span>
+                    </button>
+
+                    <button id="btn-open-reset" type="button" title="Réinitialiser toutes les coches"
+                        class="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium text-stone-500 bg-white border border-beige-300 rounded-xl hover:bg-absent-light hover:text-absent hover:border-absent/30 transition-colors shadow-sm cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                        </svg>
+                        <span class="hidden sm:inline">Réinitialiser</span>
+                    </button>
+
+                    <button id="btn-export-csv" type="button" title="Exporter la liste au format CSV"
+                        class="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium text-stone-600 bg-white border border-beige-300 rounded-xl hover:bg-beige-50 hover:text-bordeaux transition-colors shadow-sm cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                        </svg>
+                        <span>Export CSV</span>
+                    </button>
+                    
+                    <button id="btn-open-modal" type="button"
+                        class="inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-bordeaux rounded-xl hover:bg-bordeaux-hover transition-colors shadow-sm cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 4v16m8-8H4"/>
+                        </svg>
+                        <span>Ajouter une personne</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Ligne 2 : Compteurs globaux (Adultes + Enfants) -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3">
+                <!-- Compteur principal : Total Présents -->
+                <div class="col-span-2 sm:col-span-1 bg-sauge text-white rounded-xl p-2.5 sm:p-3 flex items-center justify-between shadow-sm">
+                    <div class="flex items-center gap-2">
+                        <span class="w-7 h-7 rounded-lg bg-white/20 flex items-center justify-center">
+                            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+                            </svg>
+                        </span>
+                        <span class="text-xs sm:text-sm font-medium">Total Présents</span>
+                    </div>
+                    <span id="count-present" class="text-xl sm:text-2xl font-bold tabular-nums">0</span>
+                </div>
+
+                <!-- Compteur secondaire : Total Absents -->
+                <div class="bg-white border border-beige-300 rounded-xl p-2.5 sm:p-3 flex items-center justify-between">
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-absent"></span>
+                        <span class="text-xs sm:text-sm text-stone-600 font-medium">Absents</span>
+                    </div>
+                    <span id="count-absent" class="text-base sm:text-lg font-bold text-absent tabular-nums">0</span>
+                </div>
+
+                <!-- Compteur secondaire : Total Ne sait pas -->
+                <div class="bg-white border border-beige-300 rounded-xl p-2.5 sm:p-3 flex items-center justify-between">
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-indecis"></span>
+                        <span class="text-xs sm:text-sm text-stone-600 font-medium truncate">Ne sait pas</span>
+                    </div>
+                    <span id="count-unknown" class="text-base sm:text-lg font-bold text-indecis tabular-nums">0</span>
+                </div>
+
+                <!-- Compteur secondaire : Total invités -->
+                <div class="col-span-2 sm:col-span-1 bg-beige-200/70 border border-beige-300 rounded-xl p-2.5 sm:p-3 flex items-center justify-between">
+                    <span class="text-xs sm:text-sm text-stone-700 font-medium">Total invités</span>
+                    <span id="count-total" class="text-base sm:text-lg font-bold text-bordeaux tabular-nums">0</span>
+                </div>
+            </div>
+
+            <!-- Ligne 2 bis : Rappel compact des sous-totaux + lien rapide Enfants -->
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm bg-white/80 border border-beige-300 rounded-xl px-3 py-2">
+                <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+                    <div class="flex items-center gap-1.5">
+                        <span class="font-semibold text-stone-700">Sous-total Adultes :</span>
+                        <span id="header-sub-adults" class="font-bold text-sauge tabular-nums">0 présents / 120</span>
+                    </div>
+                    <span class="hidden sm:inline text-beige-300">|</span>
+                    <div class="flex items-center gap-1.5">
+                        <span class="font-semibold text-stone-700">Sous-total Enfants :</span>
+                        <span id="header-sub-children" class="font-bold text-bordeaux tabular-nums">0 présents / 12</span>
+                    </div>
+                </div>
+                <a href="#section-enfants" class="inline-flex items-center gap-1 text-xs font-semibold text-bordeaux hover:text-bordeaux-hover underline underline-offset-2">
+                    <span>Aller à la liste des enfants</span>
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                    </svg>
+                </a>
+            </div>
+
+            <!-- Ligne 3 : Barre de recherche + Filtres rapides -->
+            <div class="flex flex-col md:flex-row md:items-center gap-2.5">
+                <!-- Champ de recherche -->
+                <div class="relative flex-1">
+                    <svg class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z"/>
+                    </svg>
+                    <input id="search-input" type="text" placeholder="Rechercher un nom ou un prénom..."
+                        class="w-full pl-10 pr-9 py-2 text-sm bg-white border border-beige-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-bordeaux/30 focus:border-bordeaux transition-shadow">
+                    <button id="btn-clear-search" type="button" aria-label="Effacer la recherche"
+                        class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-stone-400 hover:text-stone-600 rounded-lg cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Filtres rapides -->
+                <div class="flex flex-wrap items-center gap-1.5">
+                    <button type="button" data-filter="all" class="filter-btn px-3 py-2 text-xs sm:text-sm font-medium rounded-xl border transition-colors cursor-pointer">
+                        Tous
+                    </button>
+                    <button type="button" data-filter="present" class="filter-btn px-3 py-2 text-xs sm:text-sm font-medium rounded-xl border transition-colors cursor-pointer">
+                        Présents
+                    </button>
+                    <button type="button" data-filter="absent" class="filter-btn px-3 py-2 text-xs sm:text-sm font-medium rounded-xl border transition-colors cursor-pointer">
+                        Absents
+                    </button>
+                    <button type="button" data-filter="unknown" class="filter-btn px-3 py-2 text-xs sm:text-sm font-medium rounded-xl border transition-colors cursor-pointer">
+                        Ne sait pas
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- Contenu principal : Listes des invités -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-5 space-y-10">
+        
+        <!-- SECTION 1 : LISTE PRINCIPALE (ADULTES) -->
+        <section id="section-adultes" class="scroll-mt-48">
+            <div class="bg-white border border-beige-300 rounded-2xl p-4 mb-4 shadow-xs">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-lg font-bold text-bordeaux">Liste principale — Adultes</h2>
+                        <p id="results-info-adults" class="text-xs text-stone-500 mt-0.5">Triée par ordre alphabétique (nom de famille)</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                        <span class="px-2.5 py-1 rounded-lg bg-sauge-light text-sauge font-semibold">Présents : <span id="sub-adults-present" class="tabular-nums">0</span></span>
+                        <span class="px-2.5 py-1 rounded-lg bg-absent-light text-absent font-semibold">Absents : <span id="sub-adults-absent" class="tabular-nums">0</span></span>
+                        <span class="px-2.5 py-1 rounded-lg bg-indecis-light text-indecis font-semibold">Ne sait pas : <span id="sub-adults-unknown" class="tabular-nums">0</span></span>
+                        <span class="px-2.5 py-1 rounded-lg bg-beige-200 text-stone-700 font-bold">Total : <span id="sub-adults-total" class="tabular-nums">0</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Conteneur de la liste Adultes -->
+            <div id="guest-list-adults" class="space-y-2">
+                <!-- Généré dynamiquement par JavaScript -->
+            </div>
+
+            <!-- État vide Adultes -->
+            <div id="empty-state-adults" class="hidden text-center py-10 bg-white rounded-2xl border border-beige-300">
+                <p class="text-stone-600 font-medium text-sm">Aucun adulte trouvé pour cette recherche ou ce filtre.</p>
+            </div>
+        </section>
+
+        <!-- SECTION 2 : LISTE DES ENFANTS -->
+        <section id="section-enfants" class="scroll-mt-48 pt-4 border-t-2 border-beige-300">
+            <div class="bg-bordeaux-light/60 border border-bordeaux/20 rounded-2xl p-4 mb-4 shadow-xs">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h2 class="text-lg font-bold text-bordeaux">Liste des enfants</h2>
+                            <span class="px-2 py-0.5 text-xs font-semibold rounded-full bg-bordeaux text-white">Enfants</span>
+                        </div>
+                        <p id="results-info-children" class="text-xs text-stone-600 mt-0.5">Triée par ordre alphabétique (nom de famille)</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                            <span class="px-2.5 py-1 rounded-lg bg-sauge text-white font-semibold">Présents : <span id="sub-children-present" class="tabular-nums">0</span></span>
+                            <span class="px-2.5 py-1 rounded-lg bg-white border border-absent/30 text-absent font-semibold">Absents : <span id="sub-children-absent" class="tabular-nums">0</span></span>
+                            <span class="px-2.5 py-1 rounded-lg bg-white border border-indecis/30 text-indecis font-semibold">Ne sait pas : <span id="sub-children-unknown" class="tabular-nums">0</span></span>
+                            <span class="px-2.5 py-1 rounded-lg bg-white border border-beige-300 text-stone-800 font-bold">Total : <span id="sub-children-total" class="tabular-nums">0</span></span>
+                        </div>
+                        <button id="btn-open-modal-child" type="button"
+                            class="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-white bg-bordeaux rounded-xl hover:bg-bordeaux-hover transition-colors shadow-xs cursor-pointer">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 4v16m8-8H4"/>
+                            </svg>
+                            <span>Ajouter un enfant</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Conteneur de la liste Enfants -->
+            <div id="guest-list-children" class="space-y-2">
+                <!-- Généré dynamiquement par JavaScript -->
+            </div>
+
+            <!-- État vide Enfants -->
+            <div id="empty-state-children" class="hidden text-center py-10 bg-white rounded-2xl border border-beige-300">
+                <p class="text-stone-600 font-medium text-sm">Aucun enfant trouvé pour cette recherche ou ce filtre.</p>
+            </div>
+
+            <!-- Encart récapitulatif de sous-total en bas de la liste des enfants -->
+            <div class="mt-4 bg-white border border-bordeaux/25 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs">
+                <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-bordeaux"></span>
+                    <span class="text-sm font-bold text-bordeaux">Sous-total des enfants</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-3 text-xs sm:text-sm">
+                    <span class="text-sauge font-bold"><span id="footer-children-present" class="tabular-nums">0</span> présent(s)</span>
+                    <span class="text-stone-300">•</span>
+                    <span class="text-absent font-semibold"><span id="footer-children-absent" class="tabular-nums">0</span> absent(s)</span>
+                    <span class="text-stone-300">•</span>
+                    <span class="text-indecis font-semibold"><span id="footer-children-unknown" class="tabular-nums">0</span> ne sait pas</span>
+                    <span class="text-stone-300">•</span>
+                    <span class="text-stone-800 font-bold">Total : <span id="footer-children-total" class="tabular-nums">0</span></span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modale : Ajouter une personne -->
+    <div id="add-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-stone-900/40 backdrop-blur-xs">
+        <div class="bg-white rounded-2xl border border-beige-300 shadow-xl w-full max-w-md overflow-hidden animate-fade-in">
+            <div class="px-6 py-4 bg-beige-50 border-b border-beige-200 flex items-center justify-between">
+                <h2 class="text-lg font-bold text-bordeaux">Ajouter une personne</h2>
+                <button id="btn-close-modal" type="button" class="text-stone-400 hover:text-stone-600 p-1 rounded-lg cursor-pointer" aria-label="Fermer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            
+            <form id="add-guest-form" class="p-6 space-y-4">
+                <!-- Choix de la catégorie -->
+                <div>
+                    <label class="block text-sm font-medium text-stone-700 mb-2">Catégorie</label>
+                    <div class="grid grid-cols-2 gap-2">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="guest-category" value="adult" checked class="peer sr-only">
+                            <div class="text-center py-2 px-3 text-sm font-medium rounded-xl border border-beige-300 bg-white text-stone-600 peer-checked:bg-bordeaux peer-checked:text-white peer-checked:border-bordeaux transition-colors">
+                                Adulte
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="guest-category" value="child" class="peer sr-only">
+                            <div class="text-center py-2 px-3 text-sm font-medium rounded-xl border border-beige-300 bg-white text-stone-600 peer-checked:bg-bordeaux peer-checked:text-white peer-checked:border-bordeaux transition-colors">
+                                Enfant
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="input-nom" class="block text-sm font-medium text-stone-700 mb-1">Nom de famille <span class="text-bordeaux">*</span></label>
+                    <input id="input-nom" type="text" required placeholder="Ex : DUPONT"
+                        class="w-full px-3.5 py-2.5 text-sm bg-beige-50 border border-beige-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-bordeaux/30 focus:border-bordeaux uppercase">
+                </div>
+                
+                <div>
+                    <label for="input-prenom" class="block text-sm font-medium text-stone-700 mb-1">Prénom <span class="text-bordeaux">*</span></label>
+                    <input id="input-prenom" type="text" required placeholder="Ex : Marie"
+                        class="w-full px-3.5 py-2.5 text-sm bg-beige-50 border border-beige-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-bordeaux/30 focus:border-bordeaux">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-stone-700 mb-2">Statut initial</label>
+                    <div class="grid grid-cols-3 gap-2">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="initial-status" value="present" class="peer sr-only">
+                            <div class="text-center py-2 px-2 text-xs sm:text-sm font-medium rounded-xl border border-beige-300 bg-white text-stone-600 peer-checked:bg-sauge peer-checked:text-white peer-checked:border-sauge transition-colors">
+                                Présent
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="initial-status" value="absent" class="peer sr-only">
+                            <div class="text-center py-2 px-2 text-xs sm:text-sm font-medium rounded-xl border border-beige-300 bg-white text-stone-600 peer-checked:bg-absent peer-checked:text-white peer-checked:border-absent transition-colors">
+                                Absent
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="initial-status" value="unknown" checked class="peer sr-only">
+                            <div class="text-center py-2 px-2 text-xs sm:text-sm font-medium rounded-xl border border-beige-300 bg-white text-stone-600 peer-checked:bg-indecis peer-checked:text-white peer-checked:border-indecis transition-colors">
+                                Ne sait pas
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <p id="form-error" class="hidden text-xs text-absent font-medium"></p>
+
+                <div class="pt-2 flex items-center justify-end gap-2.5">
+                    <button id="btn-cancel-modal" type="button"
+                        class="px-4 py-2 text-sm font-medium text-stone-600 bg-beige-100 hover:bg-beige-200 rounded-xl transition-colors cursor-pointer">
+                        Annuler
+                    </button>
+                    <button type="submit"
+                        class="px-5 py-2 text-sm font-semibold text-white bg-bordeaux hover:bg-bordeaux-hover rounded-xl transition-colors shadow-sm cursor-pointer">
+                        Ajouter à la liste
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modale : Confirmation de réinitialisation -->
+    <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-stone-900/40 backdrop-blur-xs">
+        <div class="bg-white rounded-2xl border border-beige-300 shadow-xl w-full max-w-sm overflow-hidden">
+            <div class="p-6 space-y-3">
+                <h3 class="text-lg font-bold text-bordeaux">Réinitialiser les coches ?</h3>
+                <p class="text-sm text-stone-600">
+                    Toutes les personnes (adultes et enfants) seront remises sur le statut <strong>« Ne sait pas »</strong>. Les personnes ajoutées manuellement seront conservées.
+                </p>
+                <div class="pt-3 flex items-center justify-end gap-2.5">
+                    <button id="btn-cancel-reset" type="button"
+                        class="px-4 py-2 text-sm font-medium text-stone-600 bg-beige-100 hover:bg-beige-200 rounded-xl transition-colors cursor-pointer">
+                        Annuler
+                    </button>
+                    <button id="btn-confirm-reset" type="button"
+                        class="px-4 py-2 text-sm font-semibold text-white bg-absent hover:bg-absent-hover rounded-xl transition-colors shadow-sm cursor-pointer">
+                        Réinitialiser
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 px-4 py-3 rounded-xl bg-stone-800 text-white text-sm font-medium shadow-lg transition-all">
+        <span id="toast-message"></span>
+    </div>
+
+    </div> <!-- Fin #app-content -->
+
+    <script>
+        /**
+         * Configuration de la protection par mot de passe
+         */
+        const ALLOWED_PASSWORDS = ['jeanne', 'jesse', 'junias'];
+        const AUTH_SESSION_KEY = 'fete_23_janvier_unlocked';
+
+        const authScreen = document.getElementById('auth-screen');
+        const appContent = document.getElementById('app-content');
+        const authForm = document.getElementById('auth-form');
+        const authPasswordInput = document.getElementById('auth-password');
+        const authError = document.getElementById('auth-error');
+        const btnTogglePassword = document.getElementById('btn-toggle-password');
+        const iconEyeOpen = document.getElementById('icon-eye-open');
+        const iconEyeClosed = document.getElementById('icon-eye-closed');
+        const btnLockApp = document.getElementById('btn-lock-app');
+
+        /**
+         * Déverrouille et affiche le contenu principal de la checklist
+         */
+        function unlockApp() {
+            authScreen.classList.add('hidden');
+            appContent.classList.remove('hidden');
+            appContent.classList.add('flex');
+            authError.classList.add('hidden');
+            authPasswordInput.value = '';
+        }
+
+        /**
+         * Verrouille et masque la checklist derrière l'écran de mot de passe
+         */
+        function lockApp() {
+            try {
+                sessionStorage.removeItem(AUTH_SESSION_KEY);
+            } catch (err) {
+                console.error('Erreur sessionStorage :', err);
+            }
+            appContent.classList.add('hidden');
+            appContent.classList.remove('flex');
+            authScreen.classList.remove('hidden');
+            authPasswordInput.value = '';
+            authPasswordInput.type = 'password';
+            iconEyeOpen.classList.remove('hidden');
+            iconEyeClosed.classList.add('hidden');
+            authError.classList.add('hidden');
+            setTimeout(() => authPasswordInput.focus(), 50);
+        }
+
+        // Bascule afficher / masquer le mot de passe
+        btnTogglePassword.addEventListener('click', () => {
+            const isHidden = authPasswordInput.type === 'password';
+            authPasswordInput.type = isHidden ? 'text' : 'password';
+            iconEyeOpen.classList.toggle('hidden', isHidden);
+            iconEyeClosed.classList.toggle('hidden', !isHidden);
+            authPasswordInput.focus();
+        });
+
+        // Validation du mot de passe (insensible à la casse et aux espaces)
+        authForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const entered = authPasswordInput.value.trim().toLowerCase();
+            if (ALLOWED_PASSWORDS.includes(entered)) {
+                try {
+                    sessionStorage.setItem(AUTH_SESSION_KEY, 'true');
+                } catch (err) {
+                    console.error('Erreur sessionStorage :', err);
+                }
+                unlockApp();
+            } else {
+                authError.classList.remove('hidden');
+                authPasswordInput.select();
+                authPasswordInput.focus();
+            }
+        });
+
+        authPasswordInput.addEventListener('input', () => {
+            if (!authError.classList.contains('hidden')) {
+                authError.classList.add('hidden');
+            }
+        });
+
+        btnLockApp.addEventListener('click', lockApp);
+
+        // Vérifie si la session est déjà déverrouillée au chargement
+        (function checkAuthOnLoad() {
+            try {
+                if (sessionStorage.getItem(AUTH_SESSION_KEY) === 'true') {
+                    unlockApp();
+                    return;
+                }
+            } catch (err) {
+                console.error('Erreur sessionStorage :', err);
+            }
+            setTimeout(() => authPasswordInput.focus(), 50);
+        })();
+
+        /**
+         * Liste initiale complète des 120 invités pré-remplis
+         */
+        const INITIAL_GUESTS = [
+            { nom: "ALEXIS", prenom: "Réjane Annie" },
+            { nom: "AMROUCHE", prenom: "Nadia" },
+            { nom: "ANNETTE", prenom: "Annie" },
+            { nom: "APPIAH", prenom: "Anthony" },
+            { nom: "APPIAH", prenom: "Marie-Angélique" },
+            { nom: "APPIAH", prenom: "Mathilde" },
+            { nom: "APPIAH", prenom: "Mikelina" },
+            { nom: "BACOUL", prenom: "Martine" },
+            { nom: "BANGUILLOT", prenom: "Zacharie" },
+            { nom: "BHAGOOA", prenom: "Claudine" },
+            { nom: "BHAGOOA", prenom: "Davy" },
+            { nom: "BHAGOOA", prenom: "Georges" },
+            { nom: "BHAGOOA", prenom: "Ludovick" },
+            { nom: "BROBY", prenom: "Jasmine" },
+            { nom: "BROCHE", prenom: "Jean-Marie" },
+            { nom: "CABANSKI", prenom: "Denise" },
+            { nom: "CABANSKI", prenom: "Didier" },
+            { nom: "CHAUSSOY", prenom: "Céline" },
+            { nom: "CLODOMAR", prenom: "Anne" },
+            { nom: "COMET", prenom: "Bruno" },
+            { nom: "DA SILVA", prenom: "Helder" },
+            { nom: "DA SILVA", prenom: "Marina" },
+            { nom: "DABEK", prenom: "Grace" },
+            { nom: "DABEK", prenom: "Olivier" },
+            { nom: "DENDJEU", prenom: "M-Philippe" },
+            { nom: "DENDJEU-LEUKAM", prenom: "Cécile" },
+            { nom: "DESCHODT", prenom: "Laura" },
+            { nom: "DOS SANTOS", prenom: "Armand" },
+            { nom: "DOS SANTOS", prenom: "Maria" },
+            { nom: "DOS SANTOS", prenom: "Nicolas" },
+            { nom: "DUMONTEIL", prenom: "Annie" },
+            { nom: "ELICE", prenom: "Mirna" },
+            { nom: "ELIMA", prenom: "Charlène" },
+            { nom: "ELIMA", prenom: "Yves" },
+            { nom: "ESNARD", prenom: "Aline" },
+            { nom: "ESNARD", prenom: "Chloé" },
+            { nom: "ESNARD", prenom: "Georges" },
+            { nom: "ESNARD", prenom: "Mathias" },
+            { nom: "ESPERANCE", prenom: "Yvette" },
+            { nom: "FATAKI", prenom: "Marine" },
+            { nom: "FATAKI", prenom: "Ronny" },
+            { nom: "FAZER", prenom: "Charlerise" },
+            { nom: "FERNANDES", prenom: "Elsa" },
+            { nom: "FERNANDES", prenom: "François" },
+            { nom: "FERNANDES", prenom: "Jeanne" },
+            { nom: "FOTSO", prenom: "Jakin" },
+            { nom: "FREITAS", prenom: "Christiane" },
+            { nom: "FREITAS", prenom: "Stéphanie" },
+            { nom: "GANANCIA", prenom: "Nathan" },
+            { nom: "GANANCIA", prenom: "Noah" },
+            { nom: "GANANCIA", prenom: "Noémie" },
+            { nom: "GOUIN", prenom: "Junias" },
+            { nom: "GUSTAVIN", prenom: "Erika" },
+            { nom: "HENRY", prenom: "Fabrice" },
+            { nom: "HENRY", prenom: "Rafaël" },
+            { nom: "HENRY", prenom: "Rosine" },
+            { nom: "HOCHET", prenom: "Fabienne" },
+            { nom: "JOSEPH", prenom: "Nathalie" },
+            { nom: "JOSEPH", prenom: "Nyrvan" },
+            { nom: "LANDU", prenom: "Brady" },
+            { nom: "LANDU", prenom: "Victoria" },
+            { nom: "LAROCQUE", prenom: "Anaelle" },
+            { nom: "LAUSSU", prenom: "Véronique" },
+            { nom: "LEAL", prenom: "Armando" },
+            { nom: "LEAL", prenom: "Ascensio" },
+            { nom: "LECHEVALIER", prenom: "Kendy" },
+            { nom: "LECHEVALIER", prenom: "Yann" },
+            { nom: "LINA", prenom: "Janys" },
+            { nom: "LOUISANNEAU", prenom: "Magali" },
+            { nom: "LOUISANNEAU", prenom: "Maryse" },
+            { nom: "LOULONGANOU", prenom: "Renel" },
+            { nom: "LOVAL", prenom: "Sabrina" },
+            { nom: "LUTONADIO", prenom: "Ambre" },
+            { nom: "LUTONADIO", prenom: "Aurore" },
+            { nom: "LUTONADIO", prenom: "Listone" },
+            { nom: "LUYEYE", prenom: "Clotilde" },
+            { nom: "MARINI", prenom: "Anaïs" },
+            { nom: "MARINI", prenom: "Timothée" },
+            { nom: "MATOU", prenom: "Jessy" },
+            { nom: "MAURY", prenom: "Cliff" },
+            { nom: "MAY", prenom: "Mya" },
+            { nom: "MAY", prenom: "Rachelle" },
+            { nom: "MESROUA", prenom: "Ghania" },
+            { nom: "MONJOLY", prenom: "Isabelle" },
+            { nom: "MONJOLY", prenom: "Jean-Claude" },
+            { nom: "MOUNTEKA", prenom: "Davick" },
+            { nom: "NGALLE", prenom: "Matthieu" },
+            { nom: "NGALLE", prenom: "Sabrina" },
+            { nom: "NITCHEU", prenom: "Joseph" },
+            { nom: "NORVAL", prenom: "Paulette" },
+            { nom: "NZONGO", prenom: "Ethan" },
+            { nom: "NZONGO", prenom: "Leena" },
+            { nom: "NZONGO", prenom: "Yann" },
+            { nom: "PICARD", prenom: "Jessie" },
+            { nom: "PICARD", prenom: "Laura" },
+            { nom: "PIERRE", prenom: "Arthur" },
+            { nom: "PIERRE", prenom: "Véronique" },
+            { nom: "PINTO", prenom: "Coraline" },
+            { nom: "PINTO", prenom: "Jonathan" },
+            { nom: "POUVIN", prenom: "Anne" },
+            { nom: "PULULU", prenom: "Tatiana" },
+            { nom: "RIBEIRO NNODIM", prenom: "Manoah" },
+            { nom: "ROUAULT", prenom: "Morgane" },
+            { nom: "ROUAULT", prenom: "Thomas" },
+            { nom: "ROULAND", prenom: "Elize" },
+            { nom: "ROULAND", prenom: "Jean-Jacques" },
+            { nom: "ROULAND", prenom: "Tony" },
+            { nom: "ROYO", prenom: "Joan" },
+            { nom: "SAKASAKA", prenom: "Ely" },
+            { nom: "SAMINOU", prenom: "Égée" },
+            { nom: "SAVI", prenom: "Géraldine" },
+            { nom: "SIMMAT", prenom: "Frédérique" },
+            { nom: "SIMMAT", prenom: "Jean-Claude" },
+            { nom: "SOUIDI", prenom: "Lucette" },
+            { nom: "STIEVENARD", prenom: "Carla" },
+            { nom: "TOPART", prenom: "Adrien" },
+            { nom: "TOPART", prenom: "Meghann" },
+            { nom: "TULLIO", prenom: "Béatrice" },
+            { nom: "TULLIO", prenom: "Hélène" },
+            { nom: "XAVIR-TACITA", prenom: "Audrey" }
+        ];
+
+        /**
+         * Liste initiale exacte des 12 enfants pré-remplis
+         */
+        const INITIAL_CHILDREN = [
+            { nom: "CABANSKI", prenom: "Corentin" },
+            { nom: "CABANSKI", prenom: "Nathan" },
+            { nom: "DA SILVA", prenom: "Lana" },
+            { nom: "DA SILVA", prenom: "Milan" },
+            { nom: "DOS SANTOS", prenom: "Mila" },
+            { nom: "FATAKI", prenom: "Inaya" },
+            { nom: "LUTONADIO", prenom: "Ambre" },
+            { nom: "LUTONADIO", prenom: "Ayden-Kan" },
+            { nom: "LUTONADIO", prenom: "Zouzou" },
+            { nom: "MAY", prenom: "Jaden" },
+            { nom: "NGALLE", prenom: "Isaiah" },
+            { nom: "NGALLE", prenom: "Joshua" }
+        ];
+
+        const STORAGE_KEY = 'fete_23_janvier_checklist_v2';
+
+        // État de l'application
+        let guests = [];
+        let currentFilter = 'all';
+        let searchQuery = '';
+        let toastTimeout = null;
+
+        // Références DOM
+        const guestListAdultsEl = document.getElementById('guest-list-adults');
+        const guestListChildrenEl = document.getElementById('guest-list-children');
+        const emptyStateAdultsEl = document.getElementById('empty-state-adults');
+        const emptyStateChildrenEl = document.getElementById('empty-state-children');
+        const resultsInfoAdultsEl = document.getElementById('results-info-adults');
+        const resultsInfoChildrenEl = document.getElementById('results-info-children');
+
+        // Compteurs globaux
+        const countPresentEl = document.getElementById('count-present');
+        const countAbsentEl = document.getElementById('count-absent');
+        const countUnknownEl = document.getElementById('count-unknown');
+        const countTotalEl = document.getElementById('count-total');
+
+        // Sous-totaux (en-tête, sections et pied de page enfants)
+        const headerSubAdultsEl = document.getElementById('header-sub-adults');
+        const headerSubChildrenEl = document.getElementById('header-sub-children');
+        const subAdultsPresentEl = document.getElementById('sub-adults-present');
+        const subAdultsAbsentEl = document.getElementById('sub-adults-absent');
+        const subAdultsUnknownEl = document.getElementById('sub-adults-unknown');
+        const subAdultsTotalEl = document.getElementById('sub-adults-total');
+        const subChildrenPresentEl = document.getElementById('sub-children-present');
+        const subChildrenAbsentEl = document.getElementById('sub-children-absent');
+        const subChildrenUnknownEl = document.getElementById('sub-children-unknown');
+        const subChildrenTotalEl = document.getElementById('sub-children-total');
+        const footerChildrenPresentEl = document.getElementById('footer-children-present');
+        const footerChildrenAbsentEl = document.getElementById('footer-children-absent');
+        const footerChildrenUnknownEl = document.getElementById('footer-children-unknown');
+        const footerChildrenTotalEl = document.getElementById('footer-children-total');
+
+        const searchInput = document.getElementById('search-input');
+        const btnClearSearch = document.getElementById('btn-clear-search');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        
+        // Modales
+        const addModal = document.getElementById('add-modal');
+        const btnOpenModal = document.getElementById('btn-open-modal');
+        const btnOpenModalChild = document.getElementById('btn-open-modal-child');
+        const btnCloseModal = document.getElementById('btn-close-modal');
+        const btnCancelModal = document.getElementById('btn-cancel-modal');
+        const addGuestForm = document.getElementById('add-guest-form');
+        const inputNom = document.getElementById('input-nom');
+        const inputPrenom = document.getElementById('input-prenom');
+        const formError = document.getElementById('form-error');
+
+        const resetModal = document.getElementById('reset-modal');
+        const btnOpenReset = document.getElementById('btn-open-reset');
+        const btnCancelReset = document.getElementById('btn-cancel-reset');
+        const btnConfirmReset = document.getElementById('btn-confirm-reset');
+        
+        // Export & Toast
+        const btnExportCsv = document.getElementById('btn-export-csv');
+        const toastEl = document.getElementById('toast');
+        const toastMessageEl = document.getElementById('toast-message');
+
+        /**
+         * Normalise une chaîne pour la recherche (insensible aux accents et à la casse)
+         */
+        function normalizeText(str) {
+            return str.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+        }
+
+        /**
+         * Trie les invités par ordre alphabétique sur le NOM DE FAMILLE, puis par Prénom
+         */
+        function sortGuests(list) {
+            return list.sort((a, b) => {
+                const nomComp = a.nom.localeCompare(b.nom, 'fr', { sensitivity: 'base' });
+                if (nomComp !== 0) return nomComp;
+                return a.prenom.localeCompare(b.prenom, 'fr', { sensitivity: 'base' });
+            });
+        }
+
+        /**
+         * Charge les données depuis localStorage ou initialise avec les 120 adultes + 12 enfants
+         */
+        function loadGuests() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        guests = sortGuests(parsed);
+                        return;
+                    }
+                }
+            } catch (err) {
+                console.error('Erreur lors du chargement depuis localStorage :', err);
+            }
+
+            // Initialisation par défaut (Adultes + Enfants)
+            const adults = INITIAL_GUESTS.map((g, index) => ({
+                id: `init_adult_${index}_${Date.now()}`,
+                nom: g.nom.trim().toUpperCase(),
+                prenom: g.prenom.trim(),
+                category: 'adult',
+                status: 'unknown', // 'present' | 'absent' | 'unknown'
+                isManual: false
+            }));
+
+            const children = INITIAL_CHILDREN.map((g, index) => ({
+                id: `init_child_${index}_${Date.now()}`,
+                nom: g.nom.trim().toUpperCase(),
+                prenom: g.prenom.trim(),
+                category: 'child',
+                status: 'unknown',
+                isManual: false
+            }));
+
+            guests = sortGuests([...adults, ...children]);
+            saveGuests();
+        }
+
+        /**
+         * Sauvegarde la liste complète dans localStorage
+         */
+        function saveGuests() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(guests));
+            } catch (err) {
+                console.error('Erreur lors de la sauvegarde dans localStorage :', err);
+            }
+        }
+
+        /**
+         * Échappe les caractères HTML spéciaux pour éviter toute injection XSS
+         */
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        /**
+         * Affiche une notification temporaire (Toast)
+         */
+        function showToast(message) {
+            toastMessageEl.textContent = message;
+            toastEl.classList.remove('hidden');
+            toastEl.classList.add('flex');
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toastEl.classList.add('hidden');
+                toastEl.classList.remove('flex');
+            }, 3000);
+        }
+
+        /**
+         * Met à jour le statut d'un invité
+         */
+        function setGuestStatus(id, newStatus) {
+            const guest = guests.find(g => g.id === id);
+            if (!guest || guest.status === newStatus) return;
+            guest.status = newStatus;
+            saveGuests();
+            updateCounters();
+            renderList();
+        }
+
+        /**
+         * Supprime un invité ajouté manuellement
+         */
+        function deleteManualGuest(id) {
+            const index = guests.findIndex(g => g.id === id);
+            if (index === -1) return;
+            const removed = guests[index];
+            guests.splice(index, 1);
+            saveGuests();
+            updateCounters();
+            renderList();
+            showToast(`${removed.prenom} ${removed.nom} a été retiré(e) de la liste.`);
+        }
+
+        /**
+         * Crée un bouton de statut (Présent / Absent / Ne sait pas)
+         */
+        function createStatusButton({ active, label, activeClasses, inactiveClasses, icon, onClick }) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+            btn.className = `inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2 text-xs sm:text-sm font-medium rounded-xl border transition-all cursor-pointer ${active ? activeClasses : inactiveClasses}`;
+            btn.innerHTML = `${icon}<span class="truncate">${label}</span>`;
+            btn.addEventListener('click', onClick);
+            return btn;
+        }
+
+        /**
+         * Met à jour l'apparence des boutons de filtre
+         */
+        function updateFilterButtons() {
+            filterButtons.forEach(btn => {
+                const isActive = btn.dataset.filter === currentFilter;
+                if (isActive) {
+                    btn.className = 'filter-btn px-3 py-2 text-xs sm:text-sm font-semibold rounded-xl border bg-bordeaux text-white border-bordeaux shadow-xs transition-colors cursor-pointer';
+                } else {
+                    btn.className = 'filter-btn px-3 py-2 text-xs sm:text-sm font-medium rounded-xl border bg-white text-stone-600 border-beige-300 hover:bg-beige-50 hover:text-bordeaux transition-colors cursor-pointer';
+                }
+            });
+        }
+
+        /**
+         * Met à jour les compteurs globaux et les sous-totaux (Adultes & Enfants) en temps réel
+         */
+        function updateCounters() {
+            const stats = {
+                adult: { present: 0, absent: 0, unknown: 0, total: 0 },
+                child: { present: 0, absent: 0, unknown: 0, total: 0 }
+            };
+
+            for (const g of guests) {
+                const cat = g.category === 'child' ? 'child' : 'adult';
+                stats[cat].total++;
+                if (g.status === 'present') stats[cat].present++;
+                else if (g.status === 'absent') stats[cat].absent++;
+                else stats[cat].unknown++;
+            }
+
+            const totalPresent = stats.adult.present + stats.child.present;
+            const totalAbsent = stats.adult.absent + stats.child.absent;
+            const totalUnknown = stats.adult.unknown + stats.child.unknown;
+            const totalAll = stats.adult.total + stats.child.total;
+
+            // Compteurs globaux
+            countPresentEl.textContent = totalPresent;
+            countAbsentEl.textContent = totalAbsent;
+            countUnknownEl.textContent = totalUnknown;
+            countTotalEl.textContent = totalAll;
+
+            // En-tête compact
+            headerSubAdultsEl.textContent = `${stats.adult.present} présent${stats.adult.present > 1 ? 's' : ''} / ${stats.adult.total}`;
+            headerSubChildrenEl.textContent = `${stats.child.present} présent${stats.child.present > 1 ? 's' : ''} / ${stats.child.total}`;
+
+            // Sous-total Adultes
+            subAdultsPresentEl.textContent = stats.adult.present;
+            subAdultsAbsentEl.textContent = stats.adult.absent;
+            subAdultsUnknownEl.textContent = stats.adult.unknown;
+            subAdultsTotalEl.textContent = stats.adult.total;
+
+            // Sous-total Enfants (en-tête de section + pied de section)
+            subChildrenPresentEl.textContent = stats.child.present;
+            subChildrenAbsentEl.textContent = stats.child.absent;
+            subChildrenUnknownEl.textContent = stats.child.unknown;
+            subChildrenTotalEl.textContent = stats.child.total;
+
+            footerChildrenPresentEl.textContent = stats.child.present;
+            footerChildrenAbsentEl.textContent = stats.child.absent;
+            footerChildrenUnknownEl.textContent = stats.child.unknown;
+            footerChildrenTotalEl.textContent = stats.child.total;
+        }
+
+        /**
+         * Génère une carte DOM pour un invité
+         */
+        function createGuestCard(guest) {
+            const card = document.createElement('div');
+            
+            // Bordure gauche subtile selon le statut
+            let statusBorder = 'border-l-4 border-l-indecis/60';
+            if (guest.status === 'present') statusBorder = 'border-l-4 border-l-sauge';
+            else if (guest.status === 'absent') statusBorder = 'border-l-4 border-l-absent';
+
+            card.className = `bg-white border border-beige-300 ${statusBorder} rounded-xl px-3.5 sm:px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:shadow-xs transition-shadow`;
+
+            // Partie gauche : NOM Prénom (+ corbeille si ajouté manuellement)
+            const leftDiv = document.createElement('div');
+            leftDiv.className = 'flex items-center justify-between sm:justify-start gap-2 min-w-0';
+
+            const nameSpan = document.createElement('div');
+            nameSpan.className = 'text-sm sm:text-base text-stone-800 truncate';
+            nameSpan.innerHTML = `<span class="font-bold tracking-wide text-stone-900">${escapeHtml(guest.nom)}</span> <span class="font-normal text-stone-700">${escapeHtml(guest.prenom)}</span>`;
+            leftDiv.appendChild(nameSpan);
+
+            if (guest.isManual) {
+                const deleteBtn = document.createElement('button');
+                deleteBtn.type = 'button';
+                deleteBtn.title = 'Supprimer cette personne ajoutée manuellement';
+                deleteBtn.className = 'p-1.5 text-stone-400 hover:text-absent hover:bg-absent-light rounded-lg transition-colors cursor-pointer shrink-0';
+                deleteBtn.innerHTML = `
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                    </svg>
+                `;
+                deleteBtn.addEventListener('click', () => deleteManualGuest(guest.id));
+                leftDiv.appendChild(deleteBtn);
+            }
+
+            // Partie droite : 3 boutons/coches exclusifs
+            const controlsDiv = document.createElement('div');
+            controlsDiv.className = 'grid grid-cols-3 sm:flex items-center gap-1.5 shrink-0';
+
+            const btnPresent = createStatusButton({
+                active: guest.status === 'present',
+                label: 'Présent',
+                activeClasses: 'bg-sauge text-white border-sauge shadow-xs',
+                inactiveClasses: 'bg-beige-50 text-stone-600 border-beige-200 hover:bg-sauge-light hover:text-sauge hover:border-sauge/40',
+                icon: `<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>`,
+                onClick: () => setGuestStatus(guest.id, 'present')
+            });
+
+            const btnAbsent = createStatusButton({
+                active: guest.status === 'absent',
+                label: 'Absent',
+                activeClasses: 'bg-absent text-white border-absent shadow-xs',
+                inactiveClasses: 'bg-beige-50 text-stone-600 border-beige-200 hover:bg-absent-light hover:text-absent hover:border-absent/40',
+                icon: `<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>`,
+                onClick: () => setGuestStatus(guest.id, 'absent')
+            });
+
+            const btnUnknown = createStatusButton({
+                active: guest.status === 'unknown',
+                label: 'Ne sait pas',
+                activeClasses: 'bg-indecis text-white border-indecis shadow-xs',
+                inactiveClasses: 'bg-beige-50 text-stone-600 border-beige-200 hover:bg-indecis-light hover:text-indecis hover:border-indecis/40',
+                icon: `<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01"/></svg>`,
+                onClick: () => setGuestStatus(guest.id, 'unknown')
+            });
+
+            controlsDiv.appendChild(btnPresent);
+            controlsDiv.appendChild(btnAbsent);
+            controlsDiv.appendChild(btnUnknown);
+
+            card.appendChild(leftDiv);
+            card.appendChild(controlsDiv);
+            return card;
+        }
+
+        /**
+         * Génère le HTML des deux listes (Adultes et Enfants) filtrées
+         */
+        function renderList() {
+            const normalizedQuery = normalizeText(searchQuery.trim());
+
+            const matchesSearchAndFilter = (g) => {
+                const matchesFilter = currentFilter === 'all' || g.status === currentFilter;
+                if (!matchesFilter) return false;
+
+                if (!normalizedQuery) return true;
+                const fullName1 = normalizeText(`${g.nom} ${g.prenom}`);
+                const fullName2 = normalizeText(`${g.prenom} ${g.nom}`);
+                return fullName1.includes(normalizedQuery) || fullName2.includes(normalizedQuery);
+            };
+
+            const allAdults = guests.filter(g => g.category !== 'child');
+            const allChildren = guests.filter(g => g.category === 'child');
+            const filteredAdults = allAdults.filter(matchesSearchAndFilter);
+            const filteredChildren = allChildren.filter(matchesSearchAndFilter);
+
+            // Rendu Adultes
+            resultsInfoAdultsEl.textContent = filteredAdults.length === allAdults.length
+                ? `${allAdults.length} adultes (triés par nom de famille)`
+                : `${filteredAdults.length} adulte${filteredAdults.length > 1 ? 's' : ''} affiché${filteredAdults.length > 1 ? 's' : ''} sur ${allAdults.length}`;
+
+            guestListAdultsEl.innerHTML = '';
+            if (filteredAdults.length === 0) {
+                emptyStateAdultsEl.classList.remove('hidden');
+            } else {
+                emptyStateAdultsEl.classList.add('hidden');
+                const fragAdults = document.createDocumentFragment();
+                filteredAdults.forEach(g => fragAdults.appendChild(createGuestCard(g)));
+                guestListAdultsEl.appendChild(fragAdults);
+            }
+
+            // Rendu Enfants
+            resultsInfoChildrenEl.textContent = filteredChildren.length === allChildren.length
+                ? `${allChildren.length} enfants (triés par nom de famille)`
+                : `${filteredChildren.length} enfant${filteredChildren.length > 1 ? 's' : ''} affiché${filteredChildren.length > 1 ? 's' : ''} sur ${allChildren.length}`;
+
+            guestListChildrenEl.innerHTML = '';
+            if (filteredChildren.length === 0) {
+                emptyStateChildrenEl.classList.remove('hidden');
+            } else {
+                emptyStateChildrenEl.classList.add('hidden');
+                const fragChildren = document.createDocumentFragment();
+                filteredChildren.forEach(g => fragChildren.appendChild(createGuestCard(g)));
+                guestListChildrenEl.appendChild(fragChildren);
+            }
+        }
+        /**
+         * Gestion de la modale d'ajout (avec pré-sélection optionnelle de la catégorie)
+         */
+        function openModal(defaultCategory = 'adult') {
+            addGuestForm.reset();
+            const catRadio = addGuestForm.querySelector(`input[name="guest-category"][value="${defaultCategory}"]`);
+            if (catRadio) catRadio.checked = true;
+            formError.classList.add('hidden');
+            addModal.classList.remove('hidden');
+            addModal.classList.add('flex');
+            setTimeout(() => inputNom.focus(), 50);
+        }
+
+        function closeModal() {
+            addModal.classList.add('hidden');
+            addModal.classList.remove('flex');
+        }
+
+        /**
+         * Gestion de la modale de réinitialisation
+         */
+        function openResetModal() {
+            resetModal.classList.remove('hidden');
+            resetModal.classList.add('flex');
+        }
+
+        function closeResetModal() {
+            resetModal.classList.add('hidden');
+            resetModal.classList.remove('flex');
+        }
+
+        /**
+         * Export de la liste au format CSV (compatible Excel avec BOM UTF-8, Catégories + Sous-totaux + Total)
+         */
+        function exportToCSV() {
+            try {
+                const statusLabels = {
+                    present: 'Présent',
+                    absent: 'Absent',
+                    unknown: 'Ne sait pas encore'
+                };
+
+                const rows = [
+                    ['Catégorie', 'Nom de famille', 'Prénom', 'Statut']
+                ];
+
+                const adults = guests.filter(g => g.category !== 'child');
+                const children = guests.filter(g => g.category === 'child');
+
+                adults.forEach(g => {
+                    rows.push([
+                        '"Adulte"',
+                        `"${g.nom.replace(/"/g, '""')}"`,
+                        `"${g.prenom.replace(/"/g, '""')}"`,
+                        `"${statusLabels[g.status] || 'Ne sait pas encore'}"`
+                    ]);
+                });
+
+                children.forEach(g => {
+                    rows.push([
+                        '"Enfant"',
+                        `"${g.nom.replace(/"/g, '""')}"`,
+                        `"${g.prenom.replace(/"/g, '""')}"`,
+                        `"${statusLabels[g.status] || 'Ne sait pas encore'}"`
+                    ]);
+                });
+
+                // Récapitulatif des sous-totaux et total global
+                const adultPresent = adults.filter(g => g.status === 'present').length;
+                const childPresent = children.filter(g => g.status === 'present').length;
+
+                rows.push(['', '', '', '']);
+                rows.push(['"SOUS-TOTAL ADULTES"', `"${adultPresent} présents"`, `"${adults.length} total"`, '']);
+                rows.push(['"SOUS-TOTAL ENFANTS"', `"${childPresent} présents"`, `"${children.length} total"`, '']);
+                rows.push(['"TOTAL GLOBAL"', `"${adultPresent + childPresent} présents"`, `"${guests.length} total"`, '']);
+
+                const csvContent = '\uFEFF' + rows.map(r => r.join(';')).join('\n');
+                const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+                const url = URL.createObjectURL(blob);
+                
+                const link = document.createElement('a');
+                link.href = url;
+                link.setAttribute('download', 'checklist_fete_23_janvier.csv');
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(url);
+
+                showToast('Liste (Adultes + Enfants) exportée en CSV.');
+            } catch (err) {
+                console.error('Erreur export CSV :', err);
+                showToast('Erreur lors de l\'export CSV.');
+            }
+        }
+        // Modale d'ajout
+        btnOpenModal.addEventListener('click', () => openModal('adult'));
+        btnOpenModalChild.addEventListener('click', () => openModal('child'));
+        btnCloseModal.addEventListener('click', closeModal);
+        btnCancelModal.addEventListener('click', closeModal);
+        addModal.addEventListener('click', (e) => {
+            if (e.target === addModal) closeModal();
+        });
+
+        // Modale de réinitialisation
+        btnOpenReset.addEventListener('click', openResetModal);
+        btnCancelReset.addEventListener('click', closeResetModal);
+        resetModal.addEventListener('click', (e) => {
+            if (e.target === resetModal) closeResetModal();
+        });
+        btnConfirmReset.addEventListener('click', () => {
+            guests.forEach(g => { g.status = 'unknown'; });
+            saveGuests();
+            updateCounters();
+            renderList();
+            closeResetModal();
+            showToast('Toutes les coches ont été réinitialisées.');
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (!addModal.classList.contains('hidden')) closeModal();
+                if (!resetModal.classList.contains('hidden')) closeResetModal();
+            }
+        });
+
+        // Soumission du formulaire d'ajout
+        addGuestForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const nom = inputNom.value.trim().toUpperCase();
+            const prenom = inputPrenom.value.trim();
+            const statusInput = addGuestForm.querySelector('input[name="initial-status"]:checked');
+            const categoryInput = addGuestForm.querySelector('input[name="guest-category"]:checked');
+            const status = statusInput ? statusInput.value : 'unknown';
+            const category = categoryInput ? categoryInput.value : 'adult';
+
+            if (!nom || !prenom) {
+                formError.textContent = 'Veuillez renseigner le nom de famille et le prénom.';
+                formError.classList.remove('hidden');
+                return;
+            }
+
+            // Mettre une majuscule au début du prénom si tout est en minuscules
+            const formattedPrenom = prenom.charAt(0).toUpperCase() + prenom.slice(1);
+
+            const newGuest = {
+                id: `manual_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+                nom,
+                prenom: formattedPrenom,
+                category,
+                status,
+                isManual: true
+            };
+
+            guests.push(newGuest);
+            guests = sortGuests(guests);
+            saveGuests();
+            updateCounters();
+            renderList();
+            closeModal();
+            const catLabel = category === 'child' ? 'la liste des enfants' : 'la liste des adultes';
+            showToast(`${formattedPrenom} ${nom} a été ajouté(e) à ${catLabel}.`);
+        });
+
+        // Recherche en temps réel
+        searchInput.addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            btnClearSearch.classList.toggle('hidden', searchQuery.length === 0);
+            renderList();
+        });
+
+        btnClearSearch.addEventListener('click', () => {
+            searchQuery = '';
+            searchInput.value = '';
+            btnClearSearch.classList.add('hidden');
+            searchInput.focus();
+            renderList();
+        });
+
+        // Filtres rapides
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                currentFilter = btn.dataset.filter;
+                updateFilterButtons();
+                renderList();
+            });
+        });
+
+        // Export CSV
+        btnExportCsv.addEventListener('click', exportToCSV);
+
+        // --- Initialisation au chargement ---
+        loadGuests();
+        updateCounters();
+        updateFilterButtons();
+        renderList();
+    </script>
+</body>
+</html>
