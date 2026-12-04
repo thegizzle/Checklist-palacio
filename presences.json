@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T12:26:43.148Z",
+  "updatedAt": "2026-12-04T12:26:46.500Z",
   "guests": [
     {
       "id": "init_adult_19",
@@ -438,7 +438,7 @@
       "nom": "GANANCIA",
       "prenom": "Nathan",
       "category": "adult",
-      "status": "unknown",
+      "status": "present",
       "isManual": false
     },
     {
@@ -446,7 +446,7 @@
       "nom": "GANANCIA",
       "prenom": "Noah",
       "category": "adult",
-      "status": "unknown",
+      "status": "present",
       "isManual": false
     },
     {
@@ -454,7 +454,7 @@
       "nom": "GANANCIA",
       "prenom": "Noémie",
       "category": "adult",
-      "status": "unknown",
+      "status": "present",
       "isManual": false
     },
     {
