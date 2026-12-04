@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T12:26:23.591Z",
+  "updatedAt": "2026-12-04T12:26:34.917Z",
   "guests": [
     {
       "id": "init_adult_19",
@@ -110,7 +110,7 @@
       "nom": "BROBY",
       "prenom": "Jasmine",
       "category": "adult",
-      "status": "unknown",
+      "status": "present",
       "isManual": false
     },
     {
