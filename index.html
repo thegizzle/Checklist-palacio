@@ -112,14 +112,31 @@
                         <h1 class="text-xl sm:text-2xl font-bold text-bordeaux tracking-tight">
                             Fête du 23 janvier <span class="font-normal text-stone-500 hidden sm:inline">—</span> <span class="block sm:inline text-base sm:text-xl font-medium text-stone-700">Checklist des présences</span>
                         </h1>
-                        <span id="sync-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-beige-200 text-stone-600">
+                        <button id="sync-badge" type="button" title="Configurer la sauvegarde sur GitHub"
+                            class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-beige-200 text-stone-600 hover:opacity-90 transition-opacity cursor-pointer">
                             <span id="sync-dot" class="w-2 h-2 rounded-full bg-indecis animate-pulse"></span>
-                            <span id="sync-text">Connexion…</span>
-                        </span>
+                            <span id="sync-text">Connexion GitHub…</span>
+                        </button>
                     </div>
                 </div>
                 
                 <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+                    <button id="btn-refresh-github" type="button" title="Actualiser les coches depuis GitHub"
+                        class="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium text-stone-600 bg-white border border-beige-300 rounded-xl hover:bg-beige-50 hover:text-bordeaux transition-colors shadow-sm cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                        </svg>
+                        <span class="hidden md:inline">Actualiser</span>
+                    </button>
+
+                    <button id="btn-open-github" type="button" title="Paramètres de sauvegarde GitHub"
+                        class="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium text-stone-600 bg-white border border-beige-300 rounded-xl hover:bg-beige-50 hover:text-bordeaux transition-colors shadow-sm cursor-pointer">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                        </svg>
+                        <span class="hidden sm:inline">GitHub</span>
+                    </button>
+
                     <button id="btn-lock-app" type="button" title="Verrouiller l'accès à la liste"
                         class="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium text-stone-500 bg-white border border-beige-300 rounded-xl hover:bg-beige-50 hover:text-bordeaux transition-colors shadow-sm cursor-pointer">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -342,10 +359,10 @@
 
     </main>
 
-    <!-- Pied de page : état de synchronisation partagée -->
+    <!-- Pied de page : état de synchronisation GitHub -->
     <footer class="max-w-5xl w-full mx-auto px-4 sm:px-6 pb-6 pt-2 text-center text-xs text-stone-400 space-y-1">
-        <p>Toutes les modifications sont enregistrées automatiquement et partagées en temps réel sur tous les appareils.</p>
-        <p id="sync-user-id" class="hidden font-mono text-[11px] text-stone-400 break-all"></p>
+        <p>Les choix de présence sont enregistrés directement dans le fichier <code class="font-mono text-stone-500">presences.json</code> de votre dépôt GitHub.</p>
+        <p id="sync-repo-info" class="hidden font-mono text-[11px] text-stone-400 break-all"></p>
     </footer>
 
     <!-- Modale : Ajouter une personne -->
@@ -454,6 +471,72 @@
         </div>
     </div>
 
+    <!-- Modale : Paramètres de sauvegarde GitHub -->
+    <div id="github-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-stone-900/40 backdrop-blur-xs">
+        <div class="bg-white rounded-2xl border border-beige-300 shadow-xl w-full max-w-md overflow-hidden">
+            <div class="px-6 py-4 bg-beige-50 border-b border-beige-200 flex items-center justify-between">
+                <h2 class="text-lg font-bold text-bordeaux">Enregistrement sur GitHub</h2>
+                <button id="btn-close-github" type="button" class="text-stone-400 hover:text-stone-600 p-1 rounded-lg cursor-pointer" aria-label="Fermer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <form id="github-config-form" class="p-6 space-y-3.5">
+                <p class="text-xs text-stone-600 leading-relaxed bg-beige-50 border border-beige-200 rounded-xl p-3">
+                    Les choix (<em>Présent</em>, <em>Absent</em>, <em>Ne sait pas</em>) sont enregistrés dans un fichier JSON directement dans votre dépôt GitHub. Pour autoriser l'écriture sans que GitHub ne bloque le jeton, saisissez votre <strong>Fine-grained Personal Access Token</strong> (droit <em>Contents: Read and write</em> uniquement sur ce dépôt).
+                </p>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label for="gh-owner" class="block text-xs font-medium text-stone-700 mb-1">Utilisateur GitHub <span class="text-bordeaux">*</span></label>
+                        <input id="gh-owner" type="text" required placeholder="Ex : mon-compte"
+                            class="w-full px-3 py-2 text-sm bg-beige-50 border border-beige-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-bordeaux/30 focus:border-bordeaux">
+                    </div>
+                    <div>
+                        <label for="gh-repo" class="block text-xs font-medium text-stone-700 mb-1">Nom du dépôt <span class="text-bordeaux">*</span></label>
+                        <input id="gh-repo" type="text" required placeholder="Ex : fete-23-janvier"
+                            class="w-full px-3 py-2 text-sm bg-beige-50 border border-beige-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-bordeaux/30 focus:border-bordeaux">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label for="gh-branch" class="block text-xs font-medium text-stone-700 mb-1">Branche</label>
+                        <input id="gh-branch" type="text" value="main" placeholder="main"
+                            class="w-full px-3 py-2 text-sm bg-beige-50 border border-beige-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-bordeaux/30 focus:border-bordeaux">
+                    </div>
+                    <div>
+                        <label for="gh-path" class="block text-xs font-medium text-stone-700 mb-1">Fichier de sauvegarde</label>
+                        <input id="gh-path" type="text" value="presences.json" placeholder="presences.json"
+                            class="w-full px-3 py-2 text-sm bg-beige-50 border border-beige-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-bordeaux/30 focus:border-bordeaux">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="gh-token" class="block text-xs font-medium text-stone-700 mb-1">Jeton GitHub (requis pour enregistrer)</label>
+                    <input id="gh-token" type="password" autocomplete="off" placeholder="github_pat_..."
+                        class="w-full px-3 py-2 text-sm bg-beige-50 border border-beige-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-bordeaux/30 focus:border-bordeaux font-mono">
+                    <p class="text-[11px] text-stone-400 mt-1">Sans jeton, la liste reste en lecture seule (sur un dépôt public).</p>
+                </div>
+
+                <p id="gh-error" class="hidden text-xs text-absent font-medium"></p>
+
+                <div class="pt-2 flex items-center justify-end gap-2.5">
+                    <button id="btn-cancel-github" type="button"
+                        class="px-4 py-2 text-sm font-medium text-stone-600 bg-beige-100 hover:bg-beige-200 rounded-xl transition-colors cursor-pointer">
+                        Fermer
+                    </button>
+                    <button type="submit"
+                        class="px-5 py-2 text-sm font-semibold text-white bg-bordeaux hover:bg-bordeaux-hover rounded-xl transition-colors shadow-sm cursor-pointer">
+                        Connecter & Synchroniser
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <!-- Notification Toast -->
     <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 px-4 py-3 rounded-xl bg-stone-800 text-white text-sm font-medium shadow-lg transition-all">
         <span id="toast-message"></span>
@@ -461,11 +544,7 @@
 
     </div> <!-- Fin #app-content -->
 
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, setDoc, updateDoc, deleteDoc, onSnapshot, collection, getDocs, writeBatch } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
+    <script>
         /**
          * Configuration de la protection par mot de passe
          */
@@ -709,19 +788,28 @@
             { nom: "NGALLE", prenom: "Joshua" }
         ];
 
-        // Configuration de la synchronisation partagée
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
-        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
-        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+        /**
+         * Configuration de la sauvegarde directe sur GitHub (sans base de données)
+         * Si la page est hébergée sur https://<owner>.github.io/<repo>/,
+         * le propriétaire et le dépôt sont détectés automatiquement.
+         */
+        const DEFAULT_GITHUB_SETTINGS = {
+            owner: '',          // Ex : 'mon-utilisateur' (détecté automatiquement sur github.io)
+            repo: '',           // Ex : 'mon-depot' (détecté automatiquement sur github.io)
+            branch: 'main',
+            path: 'presences.json'
+        };
 
-        let db = null;
-        let auth = null;
-        let currentUser = null;
-        let guestsColRef = null;
-        let unsubscribeGuests = null;
-        let isCloudReady = false;
+        const GH_CONFIG_STORAGE_KEY = 'fete_23_janvier_github_config';
 
-        // État de l'application
+        let githubConfig = { ...DEFAULT_GITHUB_SETTINGS, token: '' };
+        let currentFileSha = null;
+        let saveDebounceTimer = null;
+        let isSavingToGithub = false;
+        let hasQueuedSave = false;
+        let pollIntervalId = null;
+
+        // État local de l'application (liste, filtre actif, recherche, toast)
         let guests = [];
         let currentFilter = 'all';
         let searchQuery = '';
@@ -731,20 +819,32 @@
         const syncBadgeEl = document.getElementById('sync-badge');
         const syncDotEl = document.getElementById('sync-dot');
         const syncTextEl = document.getElementById('sync-text');
-        const syncUserIdEl = document.getElementById('sync-user-id');
+        const syncRepoInfoEl = document.getElementById('sync-repo-info');
         const toastEl = document.getElementById('toast');
         const toastMessageEl = document.getElementById('toast-message');
 
-        // Références DOM — Listes & États vides
+        // Références DOM — Modale GitHub
+        const githubModalEl = document.getElementById('github-modal');
+        const githubConfigFormEl = document.getElementById('github-config-form');
+        const btnOpenGithubEl = document.getElementById('btn-open-github');
+        const btnRefreshGithubEl = document.getElementById('btn-refresh-github');
+        const btnCloseGithubEl = document.getElementById('btn-close-github');
+        const btnCancelGithubEl = document.getElementById('btn-cancel-github');
+        const ghOwnerEl = document.getElementById('gh-owner');
+        const ghRepoEl = document.getElementById('gh-repo');
+        const ghBranchEl = document.getElementById('gh-branch');
+        const ghPathEl = document.getElementById('gh-path');
+        const ghTokenEl = document.getElementById('gh-token');
+        const ghErrorEl = document.getElementById('gh-error');
+
+        // Références DOM — Listes et compteurs
         const guestListAdultsEl = document.getElementById('guest-list-adults');
         const emptyStateAdultsEl = document.getElementById('empty-state-adults');
         const resultsInfoAdultsEl = document.getElementById('results-info-adults');
-
         const guestListChildrenEl = document.getElementById('guest-list-children');
         const emptyStateChildrenEl = document.getElementById('empty-state-children');
         const resultsInfoChildrenEl = document.getElementById('results-info-children');
 
-        // Références DOM — Compteurs globaux & sous-totaux
         const countPresentEl = document.getElementById('count-present');
         const countAbsentEl = document.getElementById('count-absent');
         const countUnknownEl = document.getElementById('count-unknown');
@@ -820,18 +920,122 @@
             if (!syncTextEl || !syncBadgeEl || !syncDotEl) return;
             syncTextEl.textContent = label;
             if (state === 'synced') {
-                syncBadgeEl.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-sauge-light text-sauge';
+                syncBadgeEl.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-sauge-light text-sauge hover:opacity-90 transition-opacity cursor-pointer';
                 syncDotEl.className = 'w-2 h-2 rounded-full bg-sauge';
             } else if (state === 'saving') {
-                syncBadgeEl.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-indecis-light text-indecis';
+                syncBadgeEl.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-indecis-light text-indecis hover:opacity-90 transition-opacity cursor-pointer';
                 syncDotEl.className = 'w-2 h-2 rounded-full bg-indecis animate-pulse';
             } else if (state === 'error') {
-                syncBadgeEl.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-absent-light text-absent';
+                syncBadgeEl.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-absent-light text-absent hover:opacity-90 transition-opacity cursor-pointer';
                 syncDotEl.className = 'w-2 h-2 rounded-full bg-absent';
             } else {
-                syncBadgeEl.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-beige-200 text-stone-600';
+                syncBadgeEl.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-beige-200 text-stone-600 hover:opacity-90 transition-opacity cursor-pointer';
                 syncDotEl.className = 'w-2 h-2 rounded-full bg-indecis animate-pulse';
             }
+        }
+
+        /**
+         * Encodage / Décodage Base64 compatible UTF-8 (accents français) pour l'API GitHub
+         */
+        function encodeBase64Utf8(str) {
+            const bytes = new TextEncoder().encode(str);
+            let binary = '';
+            bytes.forEach((b) => { binary += String.fromCharCode(b); });
+            return btoa(binary);
+        }
+
+        function decodeBase64Utf8(base64) {
+            const clean = String(base64 || '').replace(/\s/g, '');
+            const binary = atob(clean);
+            const bytes = Uint8Array.from(binary, (c) => c.charCodeAt(0));
+            return new TextDecoder().decode(bytes);
+        }
+
+        /**
+         * Détecte automatiquement owner et repo si la page est ouverte sur github.io
+         */
+        function detectGithubRepoFromUrl() {
+            try {
+                const host = window.location.hostname || '';
+                if (host.endsWith('.github.io')) {
+                    const owner = host.replace('.github.io', '');
+                    const pathParts = window.location.pathname.split('/').filter(Boolean);
+                    const repo = pathParts.length > 0 ? pathParts[0] : `${owner}.github.io`;
+                    return { owner, repo };
+                }
+            } catch (e) {
+                // Ignorer
+            }
+            return { owner: '', repo: '' };
+        }
+
+        /**
+         * Charge les paramètres de connexion GitHub (owner, repo, branch, path, token)
+         */
+        function loadGithubConfig() {
+            const detected = detectGithubRepoFromUrl();
+            let saved = {};
+            try {
+                const raw = localStorage.getItem(GH_CONFIG_STORAGE_KEY);
+                if (raw) saved = JSON.parse(raw);
+            } catch (e) {
+                // Ignorer si localStorage est bloqué
+            }
+
+            githubConfig = {
+                owner: (saved.owner || DEFAULT_GITHUB_SETTINGS.owner || detected.owner || '').trim(),
+                repo: (saved.repo || DEFAULT_GITHUB_SETTINGS.repo || detected.repo || '').trim(),
+                branch: (saved.branch || DEFAULT_GITHUB_SETTINGS.branch || 'main').trim(),
+                path: (saved.path || DEFAULT_GITHUB_SETTINGS.path || 'presences.json').trim().replace(/^\/+/, ''),
+                token: (saved.token || '').trim()
+            };
+
+            if (syncRepoInfoEl) {
+                if (githubConfig.owner && githubConfig.repo) {
+                    syncRepoInfoEl.textContent = `Dépôt GitHub : ${githubConfig.owner}/${githubConfig.repo} (${githubConfig.branch}) — ${githubConfig.path}`;
+                    syncRepoInfoEl.classList.remove('hidden');
+                } else {
+                    syncRepoInfoEl.classList.add('hidden');
+                }
+            }
+        }
+
+        function saveGithubConfig(newConfig) {
+            githubConfig = { ...newConfig };
+            try {
+                localStorage.setItem(GH_CONFIG_STORAGE_KEY, JSON.stringify(githubConfig));
+            } catch (e) {
+                // Ignorer
+            }
+            if (syncRepoInfoEl) {
+                if (githubConfig.owner && githubConfig.repo) {
+                    syncRepoInfoEl.textContent = `Dépôt GitHub : ${githubConfig.owner}/${githubConfig.repo} (${githubConfig.branch}) — ${githubConfig.path}`;
+                    syncRepoInfoEl.classList.remove('hidden');
+                } else {
+                    syncRepoInfoEl.classList.add('hidden');
+                }
+            }
+        }
+
+        function getGithubApiUrl() {
+            const owner = encodeURIComponent(githubConfig.owner);
+            const repo = encodeURIComponent(githubConfig.repo);
+            const path = githubConfig.path.split('/').map(encodeURIComponent).join('/');
+            return `https://api.github.com/repos/${owner}/${repo}/contents/${path}`;
+        }
+
+        function getGithubHeaders(withContentType = false) {
+            const headers = {
+                'Accept': 'application/vnd.github+json',
+                'X-GitHub-Api-Version': '2022-11-28'
+            };
+            if (githubConfig.token) {
+                headers['Authorization'] = `Bearer ${githubConfig.token}`;
+            }
+            if (withContentType) {
+                headers['Content-Type'] = 'application/json';
+            }
+            return headers;
         }
 
         /**
@@ -860,107 +1064,228 @@
         }
 
         /**
-         * Initialise la base partagée avec les 132 invités si elle est encore vide
+         * Normalise la liste chargée depuis presences.json sur GitHub
          */
-        async function seedInitialGuestsIfEmpty() {
-            if (!currentUser || !guestsColRef) return;
-            const snapshot = await getDocs(guestsColRef);
-            if (!snapshot.empty) return;
-
-            setSyncStatus('saving', 'Initialisation…');
-            const defaultList = buildDefaultGuests();
-            const batch = writeBatch(db);
-            defaultList.forEach(guest => {
-                const ref = doc(db, 'artifacts', appId, 'public', 'data', 'guests', guest.id);
-                batch.set(ref, {
-                    nom: guest.nom,
-                    prenom: guest.prenom,
-                    category: guest.category,
-                    status: guest.status,
-                    isManual: guest.isManual
+        function sanitizeLoadedGuests(list) {
+            if (!Array.isArray(list) || list.length === 0) return buildDefaultGuests();
+            const cleaned = list
+                .filter((g) => g && g.id && g.nom && g.prenom)
+                .map((g) => {
+                    let prenom = String(g.prenom).trim();
+                    const nom = String(g.nom).trim().toUpperCase();
+                    if (nom === 'MATOU' && prenom === 'Jesse') prenom = 'Jessy';
+                    else if (prenom === 'Jessie') prenom = 'Jesse';
+                    return {
+                        id: String(g.id),
+                        nom,
+                        prenom,
+                        category: g.category === 'child' ? 'child' : 'adult',
+                        status: ['present', 'absent', 'unknown'].includes(g.status) ? g.status : 'unknown',
+                        isManual: Boolean(g.isManual)
+                    };
                 });
-            });
-            await batch.commit();
+            return sortGuests(cleaned.length > 0 ? cleaned : buildDefaultGuests());
         }
 
         /**
-         * Connexion et écoute en temps réel de la liste partagée
+         * Lit le fichier presences.json directement depuis le dépôt GitHub
          */
-        async function initCloudSync() {
-            // Affichage immédiat en attendant la réponse du serveur
+        async function fetchFromGithub(silent = false) {
+            if (!githubConfig.owner || !githubConfig.repo) {
+                setSyncStatus('error', 'Configurer GitHub');
+                return false;
+            }
+
+            if (!silent) {
+                setSyncStatus('connecting', 'Chargement GitHub…');
+            }
+
+            try {
+                const url = `${getGithubApiUrl()}?ref=${encodeURIComponent(githubConfig.branch)}&t=${Date.now()}`;
+                const response = await fetch(url, {
+                    method: 'GET',
+                    headers: getGithubHeaders(false),
+                    cache: 'no-store'
+                });
+
+                if (response.status === 404) {
+                    // Le fichier presences.json n'existe pas encore dans le dépôt
+                    currentFileSha = null;
+                    guests = buildDefaultGuests();
+                    updateCounters();
+                    renderList();
+                    if (githubConfig.token) {
+                        await commitToGithub('Initialisation de la checklist du 23 janvier');
+                    } else {
+                        setSyncStatus('error', 'Jeton GitHub requis');
+                    }
+                    return true;
+                }
+
+                if (!response.ok) {
+                    const errText = await response.text();
+                    throw new Error(`HTTP ${response.status} : ${errText}`);
+                }
+
+                const data = await response.json();
+                currentFileSha = data.sha || null;
+
+                if (data.content) {
+                    const jsonStr = decodeBase64Utf8(data.content);
+                    const parsed = JSON.parse(jsonStr);
+                    const loadedList = Array.isArray(parsed) ? parsed : parsed.guests;
+                    guests = sanitizeLoadedGuests(loadedList);
+                } else {
+                    guests = buildDefaultGuests();
+                }
+
+                updateCounters();
+                renderList();
+
+                if (githubConfig.token) {
+                    setSyncStatus('synced', 'Enregistré sur GitHub');
+                } else {
+                    setSyncStatus('connecting', 'Lecture seule (GitHub)');
+                }
+                return true;
+            } catch (err) {
+                console.error('Erreur lors de la lecture sur GitHub :', err);
+                setSyncStatus('error', 'Erreur GitHub');
+                if (!silent) {
+                    showToast('Impossible de lire le fichier sur GitHub. Vérifiez les paramètres.');
+                }
+                return false;
+            }
+        }
+
+        /**
+         * Planifie un enregistrement groupé sur GitHub (évite les conflits en cas de clics rapides)
+         */
+        function scheduleGithubSave(commitMessage = 'Mise à jour des présences') {
+            if (!githubConfig.owner || !githubConfig.repo || !githubConfig.token) {
+                setSyncStatus('error', 'Jeton GitHub requis');
+                showToast('Cliquez sur « GitHub » en haut pour saisir votre jeton et enregistrer sur GitHub.');
+                return;
+            }
+
+            setSyncStatus('saving', 'Enregistrement GitHub…');
+            if (saveDebounceTimer) clearTimeout(saveDebounceTimer);
+            saveDebounceTimer = setTimeout(() => {
+                commitToGithub(commitMessage);
+            }, 650);
+        }
+
+        /**
+         * Écrit (commit) l'état complet des présences dans presences.json sur GitHub
+         */
+        async function commitToGithub(commitMessage = 'Mise à jour des présences', retryCount = 0) {
+            if (!githubConfig.owner || !githubConfig.repo || !githubConfig.token) {
+                setSyncStatus('error', 'Jeton GitHub requis');
+                return false;
+            }
+
+            if (isSavingToGithub) {
+                hasQueuedSave = true;
+                return false;
+            }
+
+            isSavingToGithub = true;
+            setSyncStatus('saving', 'Enregistrement GitHub…');
+
+            try {
+                const payloadObject = {
+                    updatedAt: new Date().toISOString(),
+                    guests: guests.map((g) => ({
+                        id: g.id,
+                        nom: g.nom,
+                        prenom: g.prenom,
+                        category: g.category,
+                        status: g.status,
+                        isManual: Boolean(g.isManual)
+                    }))
+                };
+
+                const jsonContent = JSON.stringify(payloadObject, null, 2);
+                const body = {
+                    message: commitMessage,
+                    content: encodeBase64Utf8(jsonContent),
+                    branch: githubConfig.branch
+                };
+                if (currentFileSha) {
+                    body.sha = currentFileSha;
+                }
+
+                const response = await fetch(getGithubApiUrl(), {
+                    method: 'PUT',
+                    headers: getGithubHeaders(true),
+                    body: JSON.stringify(body)
+                });
+
+                // Gestion automatique d'un conflit (quelqu'un d'autre vient de modifier le fichier)
+                if (response.status === 409 && retryCount < 2) {
+                    const latestResp = await fetch(`${getGithubApiUrl()}?ref=${encodeURIComponent(githubConfig.branch)}&t=${Date.now()}`, {
+                        method: 'GET',
+                        headers: getGithubHeaders(false),
+                        cache: 'no-store'
+                    });
+                    if (latestResp.ok) {
+                        const latestData = await latestResp.json();
+                        currentFileSha = latestData.sha || null;
+                    }
+                    isSavingToGithub = false;
+                    return commitToGithub(commitMessage, retryCount + 1);
+                }
+
+                if (!response.ok) {
+                    const errBody = await response.text();
+                    throw new Error(`HTTP ${response.status} : ${errBody}`);
+                }
+
+                const result = await response.json();
+                if (result && result.content && result.content.sha) {
+                    currentFileSha = result.content.sha;
+                }
+
+                setSyncStatus('synced', 'Enregistré sur GitHub');
+                isSavingToGithub = false;
+
+                if (hasQueuedSave) {
+                    hasQueuedSave = false;
+                    commitToGithub('Mise à jour des présences');
+                }
+                return true;
+            } catch (err) {
+                console.error('Erreur lors de l\'enregistrement sur GitHub :', err);
+                isSavingToGithub = false;
+                setSyncStatus('error', 'Échec enregistrement');
+                showToast('Impossible d\'enregistrer sur GitHub. Vérifiez votre jeton (droit Contents: Read & write).');
+                return false;
+            }
+        }
+
+        /**
+         * Initialise la synchronisation GitHub et le rafraîchissement périodique
+         */
+        async function initGithubSync() {
+            loadGithubConfig();
             guests = buildDefaultGuests();
             updateCounters();
             renderList();
 
-            if (!firebaseConfig) {
-                setSyncStatus('error', 'Mode local');
+            if (!githubConfig.owner || !githubConfig.repo) {
+                setSyncStatus('error', 'Configurer GitHub');
                 return;
             }
 
-            try {
-                setSyncStatus('connecting', 'Connexion…');
-                const app = initializeApp(firebaseConfig);
-                db = getFirestore(app);
-                auth = getAuth(app);
+            await fetchFromGithub(false);
 
-                // Authentification obligatoire avant toute opération
-                let userCredential;
-                if (initialAuthToken) {
-                    userCredential = await signInWithCustomToken(auth, initialAuthToken);
-                } else {
-                    userCredential = await signInAnonymously(auth);
+            // Actualisation silencieuse toutes les 30 secondes pour voir les coches des autres personnes
+            if (pollIntervalId) clearInterval(pollIntervalId);
+            pollIntervalId = setInterval(() => {
+                if (!isSavingToGithub && !saveDebounceTimer) {
+                    fetchFromGithub(true);
                 }
-                currentUser = userCredential.user;
-                if (!currentUser) return;
-
-                if (syncUserIdEl) {
-                    syncUserIdEl.textContent = `Session : ${currentUser.uid}`;
-                    syncUserIdEl.classList.remove('hidden');
-                }
-
-                guestsColRef = collection(db, 'artifacts', appId, 'public', 'data', 'guests');
-
-                // Peuple la liste initiale une seule fois si la base partagée est vide
-                await seedInitialGuestsIfEmpty();
-
-                // Écoute en temps réel de toutes les modifications (tous appareils / tous utilisateurs)
-                unsubscribeGuests = onSnapshot(
-                    guestsColRef,
-                    (snapshot) => {
-                        const loaded = [];
-                        snapshot.forEach((docSnap) => {
-                            const data = docSnap.data();
-                            if (data && data.nom && data.prenom) {
-                                loaded.push({
-                                    id: docSnap.id,
-                                    nom: String(data.nom).trim().toUpperCase(),
-                                    prenom: String(data.prenom).trim(),
-                                    category: data.category === 'child' ? 'child' : 'adult',
-                                    status: data.status || 'unknown',
-                                    isManual: Boolean(data.isManual)
-                                });
-                            }
-                        });
-
-                        if (loaded.length > 0) {
-                            guests = sortGuests(loaded);
-                        }
-                        isCloudReady = true;
-                        setSyncStatus('synced', 'Synchronisé');
-                        updateCounters();
-                        renderList();
-                    },
-                    (error) => {
-                        console.error('Erreur de synchronisation en temps réel :', error);
-                        setSyncStatus('error', 'Erreur de synchro');
-                        showToast('Impossible de synchroniser les données pour le moment.');
-                    }
-                );
-            } catch (err) {
-                console.error('Erreur lors de l\'initialisation de la synchronisation :', err);
-                setSyncStatus('error', 'Hors ligne');
-                showToast('Connexion au serveur partagé indisponible.');
-            }
+            }, 30000);
         }
 
         /**
@@ -1007,68 +1332,34 @@
         }
 
         /**
-         * Met à jour le statut d'un invité et le sauvegarde pour tous les utilisateurs
+         * Met à jour le statut d'un invité et le sauvegarde sur GitHub
          */
-        async function setGuestStatus(id, newStatus) {
+        function setGuestStatus(id, newStatus) {
             const guest = guests.find(g => g.id === id);
             if (!guest || guest.status === newStatus) return;
 
-            const previousStatus = guest.status;
-            // Mise à jour optimiste immédiate
             guest.status = newStatus;
             updateCounters();
             renderList();
 
-            if (!currentUser || !db) return;
-
-            try {
-                setSyncStatus('saving', 'Enregistrement…');
-                const guestRef = doc(db, 'artifacts', appId, 'public', 'data', 'guests', id);
-                await updateDoc(guestRef, { status: newStatus });
-                setSyncStatus('synced', 'Synchronisé');
-            } catch (err) {
-                console.error('Erreur lors de la mise à jour du statut :', err);
-                guest.status = previousStatus;
-                updateCounters();
-                renderList();
-                setSyncStatus('error', 'Erreur de synchro');
-                showToast('Échec de l\'enregistrement. Veuillez réessayer.');
-            }
+            const statusLabels = { present: 'Présent', absent: 'Absent', unknown: 'Ne sait pas' };
+            scheduleGithubSave(`${guest.prenom} ${guest.nom} : ${statusLabels[newStatus] || newStatus}`);
         }
 
         /**
-         * Supprime un invité ajouté manuellement pour tous les utilisateurs
+         * Supprime un invité ajouté manuellement et le sauvegarde sur GitHub
          */
-        async function deleteManualGuest(id) {
+        function deleteManualGuest(id) {
             const index = guests.findIndex(g => g.id === id);
             if (index === -1) return;
             const removed = guests[index];
 
-            // Mise à jour optimiste
             guests.splice(index, 1);
             updateCounters();
             renderList();
 
-            if (!currentUser || !db) {
-                showToast(`${removed.prenom} ${removed.nom} a été retiré(e) de la liste.`);
-                return;
-            }
-
-            try {
-                setSyncStatus('saving', 'Enregistrement…');
-                const guestRef = doc(db, 'artifacts', appId, 'public', 'data', 'guests', id);
-                await deleteDoc(guestRef);
-                setSyncStatus('synced', 'Synchronisé');
-                showToast(`${removed.prenom} ${removed.nom} a été retiré(e) pour tous.`);
-            } catch (err) {
-                console.error('Erreur lors de la suppression :', err);
-                guests.push(removed);
-                guests = sortGuests(guests);
-                updateCounters();
-                renderList();
-                setSyncStatus('error', 'Erreur de synchro');
-                showToast('Impossible de supprimer cette personne.');
-            }
+            scheduleGithubSave(`Suppression de ${removed.prenom} ${removed.nom}`);
+            showToast(`${removed.prenom} ${removed.nom} a été retiré(e) de la liste.`);
         }
 
         /**
@@ -1277,38 +1568,77 @@
             });
         }
         if (btnConfirmResetEl) {
-            btnConfirmResetEl.addEventListener('click', async () => {
+            btnConfirmResetEl.addEventListener('click', () => {
                 handleCloseResetModal();
 
-                // Mise à jour optimiste
                 guests.forEach(g => { g.status = 'unknown'; });
                 updateCounters();
                 renderList();
 
-                if (!currentUser || !db) {
-                    showToast('Toutes les coches ont été réinitialisées.');
+                scheduleGithubSave('Réinitialisation de toutes les coches');
+                showToast('Toutes les coches ont été réinitialisées.');
+            });
+        }
+
+        // Gestion de la modale GitHub
+        function handleOpenGithubModal() {
+            if (!githubModalEl) return;
+            if (ghOwnerEl) ghOwnerEl.value = githubConfig.owner || '';
+            if (ghRepoEl) ghRepoEl.value = githubConfig.repo || '';
+            if (ghBranchEl) ghBranchEl.value = githubConfig.branch || 'main';
+            if (ghPathEl) ghPathEl.value = githubConfig.path || 'presences.json';
+            if (ghTokenEl) ghTokenEl.value = githubConfig.token || '';
+            if (ghErrorEl) ghErrorEl.classList.add('hidden');
+            githubModalEl.classList.remove('hidden');
+            githubModalEl.classList.add('flex');
+        }
+
+        function handleCloseGithubModal() {
+            if (!githubModalEl) return;
+            githubModalEl.classList.add('hidden');
+            githubModalEl.classList.remove('flex');
+            if (ghErrorEl) ghErrorEl.classList.add('hidden');
+        }
+
+        if (btnOpenGithubEl) btnOpenGithubEl.addEventListener('click', handleOpenGithubModal);
+        if (syncBadgeEl) syncBadgeEl.addEventListener('click', handleOpenGithubModal);
+        if (btnCloseGithubEl) btnCloseGithubEl.addEventListener('click', handleCloseGithubModal);
+        if (btnCancelGithubEl) btnCancelGithubEl.addEventListener('click', handleCloseGithubModal);
+        if (githubModalEl) {
+            githubModalEl.addEventListener('click', (e) => {
+                if (e.target === githubModalEl) handleCloseGithubModal();
+            });
+        }
+
+        if (btnRefreshGithubEl) {
+            btnRefreshGithubEl.addEventListener('click', async () => {
+                const ok = await fetchFromGithub(false);
+                if (ok) showToast('Liste actualisée depuis GitHub.');
+            });
+        }
+
+        if (githubConfigFormEl) {
+            githubConfigFormEl.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const owner = ghOwnerEl ? ghOwnerEl.value.trim() : '';
+                const repo = ghRepoEl ? ghRepoEl.value.trim() : '';
+                const branch = (ghBranchEl && ghBranchEl.value.trim()) ? ghBranchEl.value.trim() : 'main';
+                const path = (ghPathEl && ghPathEl.value.trim()) ? ghPathEl.value.trim().replace(/^\/+/, '') : 'presences.json';
+                const token = ghTokenEl ? ghTokenEl.value.trim() : '';
+
+                if (!owner || !repo) {
+                    if (ghErrorEl) {
+                        ghErrorEl.textContent = 'Veuillez renseigner votre utilisateur GitHub et le nom du dépôt.';
+                        ghErrorEl.classList.remove('hidden');
+                    }
                     return;
                 }
 
-                try {
-                    setSyncStatus('saving', 'Réinitialisation…');
-                    // Enregistre par lots de 400 maximum
-                    const chunkSize = 400;
-                    for (let i = 0; i < guests.length; i += chunkSize) {
-                        const chunk = guests.slice(i, i + chunkSize);
-                        const batch = writeBatch(db);
-                        chunk.forEach(g => {
-                            const ref = doc(db, 'artifacts', appId, 'public', 'data', 'guests', g.id);
-                            batch.update(ref, { status: 'unknown' });
-                        });
-                        await batch.commit();
-                    }
-                    setSyncStatus('synced', 'Synchronisé');
-                    showToast('Toutes les coches ont été réinitialisées pour tous.');
-                } catch (err) {
-                    console.error('Erreur lors de la réinitialisation :', err);
-                    setSyncStatus('error', 'Erreur de synchro');
-                    showToast('Erreur lors de la réinitialisation.');
+                saveGithubConfig({ owner, repo, branch, path, token });
+                handleCloseGithubModal();
+                const ok = await fetchFromGithub(false);
+                if (ok) {
+                    showToast(token ? 'Connecté à GitHub : les modifications seront enregistrées dans le dépôt.' : 'Connecté à GitHub en lecture seule.');
                 }
             });
         }
@@ -1318,12 +1648,13 @@
             if (e.key === 'Escape') {
                 if (addModalEl && !addModalEl.classList.contains('hidden')) handleCloseAddModal();
                 if (resetModalEl && !resetModalEl.classList.contains('hidden')) handleCloseResetModal();
+                if (githubModalEl && !githubModalEl.classList.contains('hidden')) handleCloseGithubModal();
             }
         });
 
         // Soumission du formulaire d'ajout
         if (addGuestFormEl) {
-            addGuestFormEl.addEventListener('submit', async (e) => {
+            addGuestFormEl.addEventListener('submit', (e) => {
                 e.preventDefault();
                 const nom = inputNomEl ? inputNomEl.value.trim().toUpperCase() : '';
                 const prenom = inputPrenomEl ? inputPrenomEl.value.trim() : '';
@@ -1359,32 +1690,8 @@
                 handleCloseAddModal();
 
                 const catLabel = category === 'child' ? 'la liste des enfants' : 'la liste des adultes';
-
-                if (!currentUser || !db) {
-                    showToast(`${formattedPrenom} ${nom} a été ajouté(e) à ${catLabel}.`);
-                    return;
-                }
-
-                try {
-                    setSyncStatus('saving', 'Enregistrement…');
-                    const guestRef = doc(db, 'artifacts', appId, 'public', 'data', 'guests', newGuest.id);
-                    await setDoc(guestRef, {
-                        nom: newGuest.nom,
-                        prenom: newGuest.prenom,
-                        category: newGuest.category,
-                        status: newGuest.status,
-                        isManual: true
-                    });
-                    setSyncStatus('synced', 'Synchronisé');
-                    showToast(`${formattedPrenom} ${nom} a été ajouté(e) à ${catLabel} pour tous.`);
-                } catch (err) {
-                    console.error('Erreur lors de l\'ajout :', err);
-                    guests = guests.filter(g => g.id !== newGuest.id);
-                    updateCounters();
-                    renderList();
-                    setSyncStatus('error', 'Erreur de synchro');
-                    showToast('Impossible d\'enregistrer cette personne.');
-                }
+                scheduleGithubSave(`Ajout de ${formattedPrenom} ${nom}`);
+                showToast(`${formattedPrenom} ${nom} a été ajouté(e) à ${catLabel}.`);
             });
         }
 
@@ -1468,7 +1775,7 @@
 
         // --- Initialisation au chargement ---
         applyFilterButtonStyles();
-        initCloudSync();
+        initGithubSync();
     </script>
 </body>
 </html>
