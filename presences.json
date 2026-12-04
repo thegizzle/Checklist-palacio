@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T12:26:48.995Z",
+  "updatedAt": "2026-12-04T12:26:53.764Z",
   "guests": [
     {
       "id": "init_adult_19",
@@ -846,7 +846,7 @@
       "nom": "PICARD",
       "prenom": "Jesse",
       "category": "adult",
-      "status": "unknown",
+      "status": "present",
       "isManual": false
     },
     {
@@ -854,7 +854,7 @@
       "nom": "PICARD",
       "prenom": "Laura",
       "category": "adult",
-      "status": "unknown",
+      "status": "present",
       "isManual": false
     },
     {
