@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T19:53:25.427Z",
+  "updatedAt": "2026-12-14T19:53:28.386Z",
   "guests": [
     {
       "id": "init_adult_19",
@@ -358,7 +358,7 @@
       "nom": "FATAKI",
       "prenom": "Inaya",
       "category": "child",
-      "status": "unknown",
+      "status": "present",
       "isManual": false
     },
     {
