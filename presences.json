@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T20:07:09.979Z",
+  "updatedAt": "2026-12-14T20:07:16.687Z",
   "guests": [
     {
       "id": "init_adult_19",
@@ -766,7 +766,7 @@
       "nom": "MOUNTEKA",
       "prenom": "Davick",
       "category": "adult",
-      "status": "unknown",
+      "status": "absent",
       "isManual": false
     },
     {
