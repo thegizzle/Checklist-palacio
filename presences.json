@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T19:41:28.602Z",
+  "updatedAt": "2026-12-14T19:41:30.098Z",
   "guests": [
     {
       "id": "init_adult_19",
@@ -38,7 +38,7 @@
       "nom": "APPIAH",
       "prenom": "Marie-Angélique",
       "category": "adult",
-      "status": "unknown",
+      "status": "present",
       "isManual": false
     },
     {
