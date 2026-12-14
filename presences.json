@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T19:43:39.947Z",
+  "updatedAt": "2026-12-14T19:43:44.549Z",
   "guests": [
     {
       "id": "init_adult_19",
@@ -814,7 +814,7 @@
       "nom": "NORVAL",
       "prenom": "Paulette",
       "category": "adult",
-      "status": "unknown",
+      "status": "present",
       "isManual": false
     },
     {
