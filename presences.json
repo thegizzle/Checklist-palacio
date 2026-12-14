@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T19:52:43.140Z",
+  "updatedAt": "2026-12-14T19:53:07.254Z",
   "guests": [
     {
       "id": "init_adult_19",
@@ -1038,7 +1038,7 @@
       "nom": "TULLIO",
       "prenom": "Béatrice",
       "category": "adult",
-      "status": "unknown",
+      "status": "present",
       "isManual": false
     },
     {
