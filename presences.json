@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T19:41:30.098Z",
+  "updatedAt": "2026-12-14T19:41:31.304Z",
   "guests": [
     {
       "id": "init_adult_19",
@@ -54,7 +54,7 @@
       "nom": "APPIAH",
       "prenom": "Mikelina",
       "category": "adult",
-      "status": "unknown",
+      "status": "present",
       "isManual": false
     },
     {
