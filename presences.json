@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T19:48:27.205Z",
+  "updatedAt": "2026-12-14T19:48:28.961Z",
   "guests": [
     {
       "id": "init_adult_19",
@@ -174,7 +174,7 @@
       "nom": "COMET",
       "prenom": "Bruno",
       "category": "adult",
-      "status": "unknown",
+      "status": "present",
       "isManual": false
     },
     {
