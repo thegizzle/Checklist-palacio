@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T20:06:51.120Z",
+  "updatedAt": "2026-12-14T20:07:05.440Z",
   "guests": [
     {
       "id": "init_adult_19",
@@ -630,7 +630,7 @@
       "nom": "LUTONADIO",
       "prenom": "Ambre",
       "category": "adult",
-      "status": "unknown",
+      "status": "present",
       "isManual": false
     },
     {
