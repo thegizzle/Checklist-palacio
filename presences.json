@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T20:08:21.269Z",
+  "updatedAt": "2026-12-14T20:08:22.733Z",
   "guests": [
     {
       "id": "init_adult_19",
@@ -70,7 +70,7 @@
       "nom": "BANGUILLOT",
       "prenom": "Zacharie",
       "category": "adult",
-      "status": "unknown",
+      "status": "absent",
       "isManual": false
     },
     {
