@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T19:48:19.295Z",
+  "updatedAt": "2026-12-14T19:48:27.205Z",
   "guests": [
     {
       "id": "init_adult_19",
@@ -166,7 +166,7 @@
       "nom": "CLODOMAR",
       "prenom": "Anne",
       "category": "adult",
-      "status": "unknown",
+      "status": "present",
       "isManual": false
     },
     {
