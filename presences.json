@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T19:50:13.298Z",
+  "updatedAt": "2026-12-14T19:50:22.331Z",
   "guests": [
     {
       "id": "init_adult_19",
@@ -750,7 +750,7 @@
       "nom": "MONJOLY",
       "prenom": "Isabelle",
       "category": "adult",
-      "status": "unknown",
+      "status": "absent",
       "isManual": false
     },
     {
@@ -758,7 +758,7 @@
       "nom": "MONJOLY",
       "prenom": "Jean-Claude",
       "category": "adult",
-      "status": "unknown",
+      "status": "absent",
       "isManual": false
     },
     {
