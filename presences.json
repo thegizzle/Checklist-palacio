@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T20:07:22.600Z",
+  "updatedAt": "2026-12-14T20:07:41.501Z",
   "guests": [
     {
       "id": "init_adult_19",
@@ -270,7 +270,7 @@
       "nom": "DOS SANTOS",
       "prenom": "Mila",
       "category": "child",
-      "status": "unknown",
+      "status": "present",
       "isManual": false
     },
     {
