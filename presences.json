@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T19:53:30.030Z",
+  "updatedAt": "2026-12-14T19:53:31.221Z",
   "guests": [
     {
       "id": "init_adult_19",
@@ -670,7 +670,7 @@
       "nom": "LUTONADIO",
       "prenom": "Zouzou",
       "category": "child",
-      "status": "unknown",
+      "status": "present",
       "isManual": false
     },
     {
