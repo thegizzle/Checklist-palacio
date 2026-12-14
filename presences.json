@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T19:44:04.391Z",
+  "updatedAt": "2026-12-14T19:44:07.120Z",
   "guests": [
     {
       "id": "init_adult_19",
@@ -934,7 +934,7 @@
       "nom": "ROULAND",
       "prenom": "Elize",
       "category": "adult",
-      "status": "unknown",
+      "status": "present",
       "isManual": false
     },
     {
@@ -942,7 +942,7 @@
       "nom": "ROULAND",
       "prenom": "Jean-Jacques",
       "category": "adult",
-      "status": "unknown",
+      "status": "present",
       "isManual": false
     },
     {
