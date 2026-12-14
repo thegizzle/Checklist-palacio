@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T19:42:20.128Z",
+  "updatedAt": "2026-12-14T19:42:21.223Z",
   "guests": [
     {
       "id": "init_adult_19",
@@ -406,7 +406,7 @@
       "nom": "FERNANDES",
       "prenom": "Jeanne",
       "category": "adult",
-      "status": "unknown",
+      "status": "present",
       "isManual": false
     },
     {
