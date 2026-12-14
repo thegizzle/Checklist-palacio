@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T19:41:49.921Z",
+  "updatedAt": "2026-12-14T19:41:51.997Z",
   "guests": [
     {
       "id": "init_adult_19",
@@ -246,7 +246,7 @@
       "nom": "DESCHODT",
       "prenom": "Laura",
       "category": "adult",
-      "status": "unknown",
+      "status": "present",
       "isManual": false
     },
     {
