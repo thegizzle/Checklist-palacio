@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T19:53:28.386Z",
+  "updatedAt": "2026-12-14T19:53:30.030Z",
   "guests": [
     {
       "id": "init_adult_19",
@@ -638,7 +638,7 @@
       "nom": "LUTONADIO",
       "prenom": "Ambre",
       "category": "child",
-      "status": "unknown",
+      "status": "present",
       "isManual": false
     },
     {
@@ -654,7 +654,7 @@
       "nom": "LUTONADIO",
       "prenom": "Ayden-Kan",
       "category": "child",
-      "status": "unknown",
+      "status": "present",
       "isManual": false
     },
     {
