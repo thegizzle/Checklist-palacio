@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T19:44:09.377Z",
+  "updatedAt": "2026-12-14T19:44:11.004Z",
   "guests": [
     {
       "id": "init_adult_19",
@@ -958,7 +958,7 @@
       "nom": "ROYO",
       "prenom": "Joan",
       "category": "adult",
-      "status": "unknown",
+      "status": "present",
       "isManual": false
     },
     {
