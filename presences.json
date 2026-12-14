@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T19:52:33.210Z",
+  "updatedAt": "2026-12-14T19:52:41.432Z",
   "guests": [
     {
       "id": "init_adult_19",
@@ -1014,7 +1014,7 @@
       "nom": "STIEVENARD",
       "prenom": "Carla",
       "category": "adult",
-      "status": "unknown",
+      "status": "present",
       "isManual": false
     },
     {
