@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T19:44:27.218Z",
+  "updatedAt": "2026-12-14T19:44:33.246Z",
   "guests": [
     {
       "id": "init_adult_19",
@@ -1046,7 +1046,7 @@
       "nom": "TULLIO",
       "prenom": "Hélène",
       "category": "adult",
-      "status": "unknown",
+      "status": "present",
       "isManual": false
     },
     {
@@ -1054,7 +1054,7 @@
       "nom": "XAVIR-TACITA",
       "prenom": "Audrey",
       "category": "adult",
-      "status": "unknown",
+      "status": "present",
       "isManual": false
     }
   ]
