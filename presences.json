@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T19:43:00.806Z",
+  "updatedAt": "2026-12-14T19:43:01.971Z",
   "guests": [
     {
       "id": "init_adult_19",
@@ -606,7 +606,7 @@
       "nom": "LOUISANNEAU",
       "prenom": "Maryse",
       "category": "adult",
-      "status": "unknown",
+      "status": "present",
       "isManual": false
     },
     {
