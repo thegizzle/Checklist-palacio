@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T19:42:37.457Z",
+  "updatedAt": "2026-12-14T19:42:44.977Z",
   "guests": [
     {
       "id": "init_adult_19",
@@ -542,7 +542,7 @@
       "nom": "LAROCQUE",
       "prenom": "Anaelle",
       "category": "adult",
-      "status": "unknown",
+      "status": "present",
       "isManual": false
     },
     {
