@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T20:06:30.740Z",
+  "updatedAt": "2026-12-14T20:06:51.120Z",
   "guests": [
     {
       "id": "init_adult_19",
@@ -382,7 +382,7 @@
       "nom": "FAZER",
       "prenom": "Charlerise",
       "category": "adult",
-      "status": "unknown",
+      "status": "present",
       "isManual": false
     },
     {
