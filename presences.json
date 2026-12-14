@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T19:42:44.977Z",
+  "updatedAt": "2026-12-14T19:42:46.281Z",
   "guests": [
     {
       "id": "init_adult_19",
@@ -550,7 +550,7 @@
       "nom": "LAUSSU",
       "prenom": "Véronique",
       "category": "adult",
-      "status": "unknown",
+      "status": "present",
       "isManual": false
     },
     {
