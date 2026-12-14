@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T19:42:11.834Z",
+  "updatedAt": "2026-12-14T19:42:13.163Z",
   "guests": [
     {
       "id": "init_adult_19",
@@ -342,7 +342,7 @@
       "nom": "ESNARD",
       "prenom": "Mathias",
       "category": "adult",
-      "status": "unknown",
+      "status": "present",
       "isManual": false
     },
     {
