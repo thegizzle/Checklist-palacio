@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T20:07:05.440Z",
+  "updatedAt": "2026-12-14T20:07:09.979Z",
   "guests": [
     {
       "id": "init_adult_19",
@@ -702,7 +702,7 @@
       "nom": "MATOU",
       "prenom": "Jessy",
       "category": "adult",
-      "status": "unknown",
+      "status": "present",
       "isManual": false
     },
     {
