@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T19:43:19.879Z",
+  "updatedAt": "2026-12-14T19:43:23.248Z",
   "guests": [
     {
       "id": "init_adult_19",
@@ -686,7 +686,7 @@
       "nom": "MARINI",
       "prenom": "Anaïs",
       "category": "adult",
-      "status": "unknown",
+      "status": "present",
       "isManual": false
     },
     {
@@ -694,7 +694,7 @@
       "nom": "MARINI",
       "prenom": "Timothée",
       "category": "adult",
-      "status": "unknown",
+      "status": "present",
       "isManual": false
     },
     {
