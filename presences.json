@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T19:42:36.030Z",
+  "updatedAt": "2026-12-14T19:42:37.457Z",
   "guests": [
     {
       "id": "init_adult_19",
@@ -526,7 +526,7 @@
       "nom": "LANDU",
       "prenom": "Brady",
       "category": "adult",
-      "status": "unknown",
+      "status": "present",
       "isManual": false
     },
     {
@@ -534,7 +534,7 @@
       "nom": "LANDU",
       "prenom": "Victoria",
       "category": "adult",
-      "status": "unknown",
+      "status": "present",
       "isManual": false
     },
     {
