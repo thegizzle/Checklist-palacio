@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T19:43:01.971Z",
+  "updatedAt": "2026-12-14T19:43:13.537Z",
   "guests": [
     {
       "id": "init_adult_19",
@@ -614,7 +614,7 @@
       "nom": "LOULONGANOU",
       "prenom": "Renel",
       "category": "adult",
-      "status": "unknown",
+      "status": "present",
       "isManual": false
     },
     {
