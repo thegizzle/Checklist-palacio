@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T19:41:31.304Z",
+  "updatedAt": "2026-12-14T19:41:46.816Z",
   "guests": [
     {
       "id": "init_adult_19",
@@ -214,7 +214,7 @@
       "nom": "DABEK",
       "prenom": "Grace",
       "category": "adult",
-      "status": "unknown",
+      "status": "present",
       "isManual": false
     },
     {
