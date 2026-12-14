@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T19:49:23.322Z",
+  "updatedAt": "2026-12-14T19:49:37.423Z",
   "guests": [
     {
       "id": "init_adult_19",
@@ -502,7 +502,7 @@
       "nom": "HOCHET",
       "prenom": "Fabienne",
       "category": "adult",
-      "status": "unknown",
+      "status": "absent",
       "isManual": false
     },
     {
