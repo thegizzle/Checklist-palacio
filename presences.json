@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T19:48:57.989Z",
+  "updatedAt": "2026-12-14T19:49:23.322Z",
   "guests": [
     {
       "id": "init_adult_19",
@@ -422,7 +422,7 @@
       "nom": "FREITAS",
       "prenom": "Christiane",
       "category": "adult",
-      "status": "unknown",
+      "status": "absent",
       "isManual": false
     },
     {
@@ -430,7 +430,7 @@
       "nom": "FREITAS",
       "prenom": "Stéphanie",
       "category": "adult",
-      "status": "unknown",
+      "status": "absent",
       "isManual": false
     },
     {
