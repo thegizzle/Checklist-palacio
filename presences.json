@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T19:53:37.013Z",
+  "updatedAt": "2026-12-14T19:53:38.317Z",
   "guests": [
     {
       "id": "init_adult_19",
@@ -782,7 +782,7 @@
       "nom": "NGALLE",
       "prenom": "Joshua",
       "category": "child",
-      "status": "unknown",
+      "status": "present",
       "isManual": false
     },
     {
