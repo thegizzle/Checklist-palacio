@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T19:42:13.163Z",
+  "updatedAt": "2026-12-14T19:42:14.478Z",
   "guests": [
     {
       "id": "init_adult_19",
@@ -350,7 +350,7 @@
       "nom": "ESPERANCE",
       "prenom": "Yvette",
       "category": "adult",
-      "status": "unknown",
+      "status": "present",
       "isManual": false
     },
     {
