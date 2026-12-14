@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T19:41:46.816Z",
+  "updatedAt": "2026-12-14T19:41:48.092Z",
   "guests": [
     {
       "id": "init_adult_19",
@@ -222,7 +222,7 @@
       "nom": "DABEK",
       "prenom": "Olivier",
       "category": "adult",
-      "status": "unknown",
+      "status": "present",
       "isManual": false
     },
     {
