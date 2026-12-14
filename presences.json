@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T20:06:18.155Z",
+  "updatedAt": "2026-12-14T20:06:24.407Z",
   "guests": [
     {
       "id": "init_adult_19",
@@ -158,7 +158,7 @@
       "nom": "CHAUSSOY",
       "prenom": "Céline",
       "category": "adult",
-      "status": "unknown",
+      "status": "present",
       "isManual": false
     },
     {
