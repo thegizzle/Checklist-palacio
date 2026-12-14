@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T19:44:11.004Z",
+  "updatedAt": "2026-12-14T19:44:15.982Z",
   "guests": [
     {
       "id": "init_adult_19",
@@ -974,7 +974,7 @@
       "nom": "SAMINOU",
       "prenom": "Égée",
       "category": "adult",
-      "status": "unknown",
+      "status": "present",
       "isManual": false
     },
     {
@@ -982,7 +982,7 @@
       "nom": "SAVI",
       "prenom": "Géraldine",
       "category": "adult",
-      "status": "unknown",
+      "status": "present",
       "isManual": false
     },
     {
