@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T19:43:44.549Z",
+  "updatedAt": "2026-12-14T19:43:52.205Z",
   "guests": [
     {
       "id": "init_adult_19",
@@ -822,7 +822,7 @@
       "nom": "NZONGO",
       "prenom": "Ethan",
       "category": "adult",
-      "status": "unknown",
+      "status": "present",
       "isManual": false
     },
     {
@@ -830,7 +830,7 @@
       "nom": "NZONGO",
       "prenom": "Leena",
       "category": "adult",
-      "status": "unknown",
+      "status": "present",
       "isManual": false
     },
     {
@@ -838,7 +838,7 @@
       "nom": "NZONGO",
       "prenom": "Yann",
       "category": "adult",
-      "status": "unknown",
+      "status": "present",
       "isManual": false
     },
     {
