@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T19:49:37.423Z",
+  "updatedAt": "2026-12-14T19:49:45.113Z",
   "guests": [
     {
       "id": "init_adult_19",
@@ -622,7 +622,7 @@
       "nom": "LOVAL",
       "prenom": "Sabrina",
       "category": "adult",
-      "status": "unknown",
+      "status": "absent",
       "isManual": false
     },
     {
