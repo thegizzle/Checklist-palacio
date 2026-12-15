@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-14T20:08:22.733Z",
+  "updatedAt": "2026-12-15T17:03:12.080Z",
   "guests": [
     {
       "id": "init_adult_19",
       "nom": "ALEXIS",
       "prenom": "Réjane Annie",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -30,7 +30,7 @@
       "nom": "APPIAH",
       "prenom": "Anthony",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -38,7 +38,7 @@
       "nom": "APPIAH",
       "prenom": "Marie-Angélique",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -46,7 +46,7 @@
       "nom": "APPIAH",
       "prenom": "Mathilde",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -54,7 +54,7 @@
       "nom": "APPIAH",
       "prenom": "Mikelina",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -62,7 +62,7 @@
       "nom": "BACOUL",
       "prenom": "Martine",
       "category": "adult",
-      "status": "absent",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -70,7 +70,7 @@
       "nom": "BANGUILLOT",
       "prenom": "Zacharie",
       "category": "adult",
-      "status": "absent",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -78,7 +78,7 @@
       "nom": "BHAGOOA",
       "prenom": "Claudine",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -86,7 +86,7 @@
       "nom": "BHAGOOA",
       "prenom": "Davy",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -94,7 +94,7 @@
       "nom": "BHAGOOA",
       "prenom": "Georges",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -102,7 +102,7 @@
       "nom": "BHAGOOA",
       "prenom": "Ludovick",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -110,7 +110,7 @@
       "nom": "BROBY",
       "prenom": "Jasmine",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -118,7 +118,7 @@
       "nom": "BROCHE",
       "prenom": "Jean-Marie",
       "category": "adult",
-      "status": "absent",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -158,7 +158,7 @@
       "nom": "CHAUSSOY",
       "prenom": "Céline",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -166,7 +166,7 @@
       "nom": "CLODOMAR",
       "prenom": "Anne",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -174,7 +174,7 @@
       "nom": "COMET",
       "prenom": "Bruno",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -182,7 +182,7 @@
       "nom": "DA SILVA",
       "prenom": "Helder",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -190,7 +190,7 @@
       "nom": "DA SILVA",
       "prenom": "Lana",
       "category": "child",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -198,7 +198,7 @@
       "nom": "DA SILVA",
       "prenom": "Marina",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -206,7 +206,7 @@
       "nom": "DA SILVA",
       "prenom": "Milan",
       "category": "child",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -214,7 +214,7 @@
       "nom": "DABEK",
       "prenom": "Grace",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -222,7 +222,7 @@
       "nom": "DABEK",
       "prenom": "Olivier",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -230,7 +230,7 @@
       "nom": "DENDJEU",
       "prenom": "M-Philippe",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -238,7 +238,7 @@
       "nom": "DENDJEU-LEUKAM",
       "prenom": "Cécile",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -246,7 +246,7 @@
       "nom": "DESCHODT",
       "prenom": "Laura",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -254,7 +254,7 @@
       "nom": "DOS SANTOS",
       "prenom": "Armand",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -262,7 +262,7 @@
       "nom": "DOS SANTOS",
       "prenom": "Maria",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -270,7 +270,7 @@
       "nom": "DOS SANTOS",
       "prenom": "Mila",
       "category": "child",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -278,7 +278,7 @@
       "nom": "DOS SANTOS",
       "prenom": "Nicolas",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -294,7 +294,7 @@
       "nom": "ELICE",
       "prenom": "Mirna",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -334,7 +334,7 @@
       "nom": "ESNARD",
       "prenom": "Georges",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -342,7 +342,7 @@
       "nom": "ESNARD",
       "prenom": "Mathias",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -350,7 +350,7 @@
       "nom": "ESPERANCE",
       "prenom": "Yvette",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -358,7 +358,7 @@
       "nom": "FATAKI",
       "prenom": "Inaya",
       "category": "child",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -366,7 +366,7 @@
       "nom": "FATAKI",
       "prenom": "Marine",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -374,7 +374,7 @@
       "nom": "FATAKI",
       "prenom": "Ronny",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -382,7 +382,7 @@
       "nom": "FAZER",
       "prenom": "Charlerise",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -390,7 +390,7 @@
       "nom": "FERNANDES",
       "prenom": "Elsa",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -398,7 +398,7 @@
       "nom": "FERNANDES",
       "prenom": "François",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -406,7 +406,7 @@
       "nom": "FERNANDES",
       "prenom": "Jeanne",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -422,7 +422,7 @@
       "nom": "FREITAS",
       "prenom": "Christiane",
       "category": "adult",
-      "status": "absent",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -430,7 +430,7 @@
       "nom": "FREITAS",
       "prenom": "Stéphanie",
       "category": "adult",
-      "status": "absent",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -438,7 +438,7 @@
       "nom": "GANANCIA",
       "prenom": "Nathan",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -446,7 +446,7 @@
       "nom": "GANANCIA",
       "prenom": "Noah",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -454,7 +454,7 @@
       "nom": "GANANCIA",
       "prenom": "Noémie",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -462,7 +462,7 @@
       "nom": "GOUIN",
       "prenom": "Junias",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -470,7 +470,7 @@
       "nom": "GUSTAVIN",
       "prenom": "Erika",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -478,7 +478,7 @@
       "nom": "HENRY",
       "prenom": "Fabrice",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -486,7 +486,7 @@
       "nom": "HENRY",
       "prenom": "Rafaël",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -494,7 +494,7 @@
       "nom": "HENRY",
       "prenom": "Rosine",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -502,7 +502,7 @@
       "nom": "HOCHET",
       "prenom": "Fabienne",
       "category": "adult",
-      "status": "absent",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -510,7 +510,7 @@
       "nom": "JOSEPH",
       "prenom": "Nathalie",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -518,7 +518,7 @@
       "nom": "JOSEPH",
       "prenom": "Nyrvan",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -526,7 +526,7 @@
       "nom": "LANDU",
       "prenom": "Brady",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -534,7 +534,7 @@
       "nom": "LANDU",
       "prenom": "Victoria",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -542,7 +542,7 @@
       "nom": "LAROCQUE",
       "prenom": "Anaelle",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -550,7 +550,7 @@
       "nom": "LAUSSU",
       "prenom": "Véronique",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -558,7 +558,7 @@
       "nom": "LEAL",
       "prenom": "Armando",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -566,7 +566,7 @@
       "nom": "LEAL",
       "prenom": "Ascensio",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -574,7 +574,7 @@
       "nom": "LECHEVALIER",
       "prenom": "Kendy",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -582,7 +582,7 @@
       "nom": "LECHEVALIER",
       "prenom": "Yann",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -590,7 +590,7 @@
       "nom": "LINA",
       "prenom": "Janys",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -598,7 +598,7 @@
       "nom": "LOUISANNEAU",
       "prenom": "Magali",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -606,7 +606,7 @@
       "nom": "LOUISANNEAU",
       "prenom": "Maryse",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -614,7 +614,7 @@
       "nom": "LOULONGANOU",
       "prenom": "Renel",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -622,7 +622,7 @@
       "nom": "LOVAL",
       "prenom": "Sabrina",
       "category": "adult",
-      "status": "absent",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -630,7 +630,7 @@
       "nom": "LUTONADIO",
       "prenom": "Ambre",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -638,7 +638,7 @@
       "nom": "LUTONADIO",
       "prenom": "Ambre",
       "category": "child",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -646,7 +646,7 @@
       "nom": "LUTONADIO",
       "prenom": "Aurore",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -654,7 +654,7 @@
       "nom": "LUTONADIO",
       "prenom": "Ayden-Kan",
       "category": "child",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -662,7 +662,7 @@
       "nom": "LUTONADIO",
       "prenom": "Listone",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -670,7 +670,7 @@
       "nom": "LUTONADIO",
       "prenom": "Zouzou",
       "category": "child",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -686,7 +686,7 @@
       "nom": "MARINI",
       "prenom": "Anaïs",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -694,7 +694,7 @@
       "nom": "MARINI",
       "prenom": "Timothée",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -702,7 +702,7 @@
       "nom": "MATOU",
       "prenom": "Jessy",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -710,7 +710,7 @@
       "nom": "MAURY",
       "prenom": "Cliff",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -718,7 +718,7 @@
       "nom": "MAY",
       "prenom": "Jaden",
       "category": "child",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -726,7 +726,7 @@
       "nom": "MAY",
       "prenom": "Mya",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -734,7 +734,7 @@
       "nom": "MAY",
       "prenom": "Rachelle",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -742,7 +742,7 @@
       "nom": "MESROUA",
       "prenom": "Ghania",
       "category": "adult",
-      "status": "absent",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -750,7 +750,7 @@
       "nom": "MONJOLY",
       "prenom": "Isabelle",
       "category": "adult",
-      "status": "absent",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -758,7 +758,7 @@
       "nom": "MONJOLY",
       "prenom": "Jean-Claude",
       "category": "adult",
-      "status": "absent",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -766,7 +766,7 @@
       "nom": "MOUNTEKA",
       "prenom": "Davick",
       "category": "adult",
-      "status": "absent",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -774,7 +774,7 @@
       "nom": "NGALLE",
       "prenom": "Isaiah",
       "category": "child",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -782,7 +782,7 @@
       "nom": "NGALLE",
       "prenom": "Joshua",
       "category": "child",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -790,7 +790,7 @@
       "nom": "NGALLE",
       "prenom": "Matthieu",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -798,7 +798,7 @@
       "nom": "NGALLE",
       "prenom": "Sabrina",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -806,7 +806,7 @@
       "nom": "NITCHEU",
       "prenom": "Joseph",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -814,7 +814,7 @@
       "nom": "NORVAL",
       "prenom": "Paulette",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -822,7 +822,7 @@
       "nom": "NZONGO",
       "prenom": "Ethan",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -830,7 +830,7 @@
       "nom": "NZONGO",
       "prenom": "Leena",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -838,7 +838,7 @@
       "nom": "NZONGO",
       "prenom": "Yann",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -846,7 +846,7 @@
       "nom": "PICARD",
       "prenom": "Jesse",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -854,7 +854,7 @@
       "nom": "PICARD",
       "prenom": "Laura",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -862,7 +862,7 @@
       "nom": "PIERRE",
       "prenom": "Arthur",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -870,7 +870,7 @@
       "nom": "PIERRE",
       "prenom": "Véronique",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -878,7 +878,7 @@
       "nom": "PINTO",
       "prenom": "Coraline",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -886,7 +886,7 @@
       "nom": "PINTO",
       "prenom": "Jonathan",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -894,7 +894,7 @@
       "nom": "POUVIN",
       "prenom": "Anne",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -902,7 +902,7 @@
       "nom": "PULULU",
       "prenom": "Tatiana",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -910,7 +910,7 @@
       "nom": "RIBEIRO NNODIM",
       "prenom": "Manoah",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -918,7 +918,7 @@
       "nom": "ROUAULT",
       "prenom": "Morgane",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -926,7 +926,7 @@
       "nom": "ROUAULT",
       "prenom": "Thomas",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -934,7 +934,7 @@
       "nom": "ROULAND",
       "prenom": "Elize",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -942,7 +942,7 @@
       "nom": "ROULAND",
       "prenom": "Jean-Jacques",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -950,7 +950,7 @@
       "nom": "ROULAND",
       "prenom": "Tony",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -958,7 +958,7 @@
       "nom": "ROYO",
       "prenom": "Joan",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -974,7 +974,7 @@
       "nom": "SAMINOU",
       "prenom": "Égée",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -982,7 +982,7 @@
       "nom": "SAVI",
       "prenom": "Géraldine",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -990,7 +990,7 @@
       "nom": "SIMMAT",
       "prenom": "Frédérique",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -998,7 +998,7 @@
       "nom": "SIMMAT",
       "prenom": "Jean-Claude",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -1006,7 +1006,7 @@
       "nom": "SOUIDI",
       "prenom": "Lucette",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -1014,7 +1014,7 @@
       "nom": "STIEVENARD",
       "prenom": "Carla",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -1022,7 +1022,7 @@
       "nom": "TOPART",
       "prenom": "Adrien",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -1030,7 +1030,7 @@
       "nom": "TOPART",
       "prenom": "Meghann",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -1038,7 +1038,7 @@
       "nom": "TULLIO",
       "prenom": "Béatrice",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -1046,7 +1046,7 @@
       "nom": "TULLIO",
       "prenom": "Hélène",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     },
     {
@@ -1054,7 +1054,7 @@
       "nom": "XAVIR-TACITA",
       "prenom": "Audrey",
       "category": "adult",
-      "status": "present",
+      "status": "unknown",
       "isManual": false
     }
   ]
