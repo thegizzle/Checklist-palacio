@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T20:14:38.656Z",
+  "updatedAt": "2026-12-17T20:14:40.410Z",
   "guests": [
     {
       "id": "init_adult_19",
@@ -462,7 +462,7 @@
       "nom": "GOUIN",
       "prenom": "Junias",
       "category": "adult",
-      "status": "unknown",
+      "status": "present",
       "isManual": false
     },
     {
