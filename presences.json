@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T20:14:17.166Z",
+  "updatedAt": "2026-12-17T20:14:29.780Z",
   "guests": [
     {
       "id": "init_adult_19",
@@ -366,7 +366,7 @@
       "nom": "FATAKI",
       "prenom": "Marine",
       "category": "adult",
-      "status": "unknown",
+      "status": "present",
       "isManual": false
     },
     {
@@ -374,7 +374,7 @@
       "nom": "FATAKI",
       "prenom": "Ronny",
       "category": "adult",
-      "status": "unknown",
+      "status": "present",
       "isManual": false
     },
     {
