@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T20:14:36.597Z",
+  "updatedAt": "2026-12-17T20:14:38.656Z",
   "guests": [
     {
       "id": "init_adult_19",
@@ -454,7 +454,7 @@
       "nom": "GANANCIA",
       "prenom": "Noémie",
       "category": "adult",
-      "status": "unknown",
+      "status": "present",
       "isManual": false
     },
     {
