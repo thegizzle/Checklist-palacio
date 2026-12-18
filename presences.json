@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T11:50:06.280Z",
+  "updatedAt": "2026-12-18T11:50:07.716Z",
   "guests": [
     {
       "id": "init_adult_19",
@@ -182,7 +182,7 @@
       "nom": "DA SILVA",
       "prenom": "Helder",
       "category": "adult",
-      "status": "unknown",
+      "status": "present",
       "isManual": false
     },
     {
