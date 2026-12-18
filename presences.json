@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T10:36:43.647Z",
+  "updatedAt": "2026-12-18T10:36:58.339Z",
   "guests": [
     {
       "id": "init_adult_19",
@@ -78,7 +78,7 @@
       "nom": "BHAGOOA",
       "prenom": "Claudine",
       "category": "adult",
-      "status": "unknown",
+      "status": "present",
       "isManual": false
     },
     {
@@ -86,7 +86,7 @@
       "nom": "BHAGOOA",
       "prenom": "Davy",
       "category": "adult",
-      "status": "unknown",
+      "status": "present",
       "isManual": false
     },
     {
