@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T20:21:02.100Z",
+  "updatedAt": "2026-12-18T10:36:34.681Z",
   "guests": [
     {
       "id": "init_adult_19",
@@ -558,7 +558,7 @@
       "nom": "LEAL",
       "prenom": "Armando",
       "category": "adult",
-      "status": "unknown",
+      "status": "present",
       "isManual": false
     },
     {
@@ -566,7 +566,7 @@
       "nom": "LEAL",
       "prenom": "Ascensio",
       "category": "adult",
-      "status": "unknown",
+      "status": "present",
       "isManual": false
     },
     {
