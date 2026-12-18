@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T10:37:27.256Z",
+  "updatedAt": "2026-12-18T10:37:28.550Z",
   "guests": [
     {
       "id": "init_adult_19",
@@ -838,7 +838,7 @@
       "nom": "NZONGO",
       "prenom": "Yann",
       "category": "adult",
-      "status": "unknown",
+      "status": "present",
       "isManual": false
     },
     {
