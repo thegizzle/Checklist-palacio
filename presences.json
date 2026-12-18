@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T11:50:47.720Z",
+  "updatedAt": "2026-12-18T11:50:48.880Z",
   "guests": [
     {
       "id": "init_adult_19",
@@ -238,7 +238,7 @@
       "nom": "DENDJEU-LEUKAM",
       "prenom": "Cécile",
       "category": "adult",
-      "status": "unknown",
+      "status": "present",
       "isManual": false
     },
     {
