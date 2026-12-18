@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T10:36:58.339Z",
+  "updatedAt": "2026-12-18T10:37:01.306Z",
   "guests": [
     {
       "id": "init_adult_19",
@@ -94,7 +94,7 @@
       "nom": "BHAGOOA",
       "prenom": "Georges",
       "category": "adult",
-      "status": "unknown",
+      "status": "present",
       "isManual": false
     },
     {
