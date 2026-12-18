@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T10:37:28.550Z",
+  "updatedAt": "2026-12-18T10:37:32.138Z",
   "guests": [
     {
       "id": "init_adult_19",
@@ -902,7 +902,7 @@
       "nom": "PULULU",
       "prenom": "Tatiana",
       "category": "adult",
-      "status": "unknown",
+      "status": "present",
       "isManual": false
     },
     {
