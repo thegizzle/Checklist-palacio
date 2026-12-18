@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T10:53:50.471Z",
+  "updatedAt": "2026-12-18T10:53:53.965Z",
   "guests": [
     {
       "id": "init_adult_19",
@@ -582,7 +582,7 @@
       "nom": "LECHEVALIER",
       "prenom": "Yann",
       "category": "adult",
-      "status": "unknown",
+      "status": "present",
       "isManual": false
     },
     {
