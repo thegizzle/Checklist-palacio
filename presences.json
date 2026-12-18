@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T10:53:53.965Z",
+  "updatedAt": "2026-12-18T11:50:06.280Z",
   "guests": [
     {
       "id": "init_adult_19",
@@ -198,7 +198,7 @@
       "nom": "DA SILVA",
       "prenom": "Marina",
       "category": "adult",
-      "status": "unknown",
+      "status": "present",
       "isManual": false
     },
     {
