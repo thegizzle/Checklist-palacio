@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T10:46:48.826Z",
+  "updatedAt": "2026-12-18T10:46:50.229Z",
   "guests": [
     {
       "id": "init_adult_19",
@@ -926,7 +926,7 @@
       "nom": "ROUAULT",
       "prenom": "Thomas",
       "category": "adult",
-      "status": "unknown",
+      "status": "present",
       "isManual": false
     },
     {
