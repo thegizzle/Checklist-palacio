@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T21:50:11.754Z",
+  "updatedAt": "2026-12-30T21:50:20.050Z",
   "guests": [
     {
       "id": "init_adult_19",
@@ -478,7 +478,7 @@
       "nom": "HENRY",
       "prenom": "Fabrice",
       "category": "adult",
-      "status": "unknown",
+      "status": "present",
       "isManual": false
     },
     {
